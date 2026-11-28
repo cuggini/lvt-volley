@@ -208,9 +208,14 @@
       "competizione": "FIPAV",
       "squadraCasa": "VOLLEY CUSANO",
       "squadraOspite": "LVT LISSONE VOLLEY TEAM",
-      "setCasa": 0,
-      "setOspite": 0,
-      "punteggiSet": [],
+      "setCasa": 1,
+      "setOspite": 3,
+      "punteggiSet": [
+        "27-29",
+        "25-14",
+        "16-25",
+        "23-25"
+      ],
       "campo": "Centro Polisportivo Comunale, Viale Roma 2, 20095 Cusano Milanino"
     },
     {
