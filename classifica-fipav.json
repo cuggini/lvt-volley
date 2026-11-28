@@ -1,31 +1,31 @@
 {
-  "aggiornato": "2026-11-23T22:21:50.622Z",
+  "aggiornato": "2026-11-28T20:39:14.996Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "righe": [
     {
       "squadra": "CA GROUP NET VOLLEY",
       "societa": "NET VOLLEY CINISELLO A.S.D.",
-      "punti": "12",
-      "giocate": "5",
-      "vinte": "4",
+      "punti": "15",
+      "giocate": "6",
+      "vinte": "5",
       "perse": "1",
-      "setVinti": "14",
-      "setPersi": "7",
-      "puntiFatti": "489",
-      "puntiSubiti": "423"
+      "setVinti": "17",
+      "setPersi": "8",
+      "puntiFatti": "586",
+      "puntiSubiti": "494"
     },
     {
       "squadra": "NUOVA LAVANDERIA BAREGGIA SERVICE",
       "societa": "LISSONE VOLLEY TEAM",
-      "punti": "12",
-      "giocate": "5",
-      "vinte": "4",
+      "punti": "15",
+      "giocate": "6",
+      "vinte": "5",
       "perse": "1",
-      "setVinti": "14",
-      "setPersi": "7",
-      "puntiFatti": "479",
-      "puntiSubiti": "443"
+      "setVinti": "17",
+      "setPersi": "8",
+      "puntiFatti": "572",
+      "puntiSubiti": "534"
     },
     {
       "squadra": "COOP LA VIGNETTA VOLLEY CORMANO",
@@ -67,25 +67,25 @@
       "squadra": "PRO VICTORIA PALLAVOLO FUCSIA",
       "societa": "PRO VICTORIA PALLAVOLO S.R.L.",
       "punti": "4",
-      "giocate": "6",
+      "giocate": "7",
       "vinte": "1",
-      "perse": "5",
-      "setVinti": "8",
-      "setPersi": "15",
-      "puntiFatti": "483",
-      "puntiSubiti": "527"
+      "perse": "6",
+      "setVinti": "9",
+      "setPersi": "18",
+      "puntiFatti": "554",
+      "puntiSubiti": "624"
     },
     {
       "squadra": "VOLLEY CUSANO",
       "societa": "VOLLEY ANGELS CUSANO ASD",
       "punti": "3",
-      "giocate": "5",
+      "giocate": "6",
       "vinte": "1",
-      "perse": "4",
-      "setVinti": "3",
-      "setPersi": "13",
-      "puntiFatti": "305",
-      "puntiSubiti": "393"
+      "perse": "5",
+      "setVinti": "4",
+      "setPersi": "16",
+      "puntiFatti": "396",
+      "puntiSubiti": "486"
     }
   ]
 }

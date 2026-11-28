@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-23T22:21:50.623Z",
+  "aggiornato": "2026-11-28T20:39:14.998Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "partite": [
@@ -323,10 +323,15 @@
       "ora": "18.00",
       "casa": "PRO VICTORIA PALLAVOLO FUCSIA",
       "ospite": "CA GROUP NET VOLLEY",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
-      "provvisorio": false,
+      "setCasa": 1,
+      "setOspite": 3,
+      "parziali": [
+        "13-25",
+        "16-25",
+        "25-22",
+        "17-25"
+      ],
+      "provvisorio": true,
       "campo": "SCUOLA MEDIA BELLANI, MONZA - VIA SILVIO PELLICO"
     },
     {
@@ -335,10 +340,15 @@
       "ora": "18.30",
       "casa": "VOLLEY CUSANO",
       "ospite": "NUOVA LAVANDERIA BAREGGIA SERVICE",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
-      "provvisorio": false,
+      "setCasa": 1,
+      "setOspite": 3,
+      "parziali": [
+        "27-29",
+        "25-14",
+        "16-25",
+        "23-25"
+      ],
+      "provvisorio": true,
       "campo": "CENTRO POLISPORTIVO COMUNALE, CUSANO MILANINO - VIALE ROMA 2"
     },
     {
