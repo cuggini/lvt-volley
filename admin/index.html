@@ -19,6 +19,7 @@ button{cursor:pointer;border:0;background:#153b72;color:white;font-weight:700;ma
 .allen-item{border:1px dashed #9aa3b1;border-radius:10px;padding:12px;margin:8px 0;background:#f4f5f7}.allen-item.annullato{opacity:.6;text-decoration:line-through}.allen-item.annullato .actions{text-decoration:none}
 .allen-item.modif{border-style:solid;border-color:#5d6573}.tag{display:inline-block;border-radius:5px;padding:2px 7px;font-size:12px;font-weight:750;margin-left:6px;background:#5d6573;color:#fff}.tag.off{background:#a72c35}
 h3.sub{margin:22px 0 6px}select{font:inherit;padding:11px;border-radius:8px;border:1px solid #cbd2df;width:100%;box-sizing:border-box;background:#fff}
+.extra-box{border:1px solid #d9c9f0;border-radius:10px;background:#faf7ff;margin:14px 0 0;padding:12px 14px}.extra-box legend{font-weight:750;padding:0 6px;color:#5a2a98}.extra-box[hidden]{display:none}
 .mini-form{margin-top:10px;padding:12px;border:1px solid #dce5f2;border-radius:10px;background:#f8faff}
 .st-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.st-tile{border:1px solid #dce2eb;border-radius:10px;padding:10px 6px;text-align:center}
 .st-tile b{display:block;font-size:22px}.st-tile span{font-size:12px;color:#647086}
@@ -128,14 +129,30 @@ textarea{font:inherit;padding:11px;border-radius:8px;border:1px solid #cbd2df;wi
 <div><label for="date">Data</label><input id="date" type="date" required></div>
 <div><label for="time">Ora</label><input id="time" placeholder="18.00"></div>
 <div><label for="game">Numero gara</label><input id="game" placeholder="1443"></div>
-<div><label for="competition">Competizione</label><input id="competition" placeholder="PGS oppure FIPAV"></div>
+<div><label for="competition">Competizione</label><select id="competition"><option value="PGS">Campionato PGS</option><option value="FIPAV">Campionato FIPAV</option><option value="AMICHEVOLE">Amichevole</option><option value="TORNEO">Torneo</option></select></div>
 <div><label for="home">Squadra casa</label><input id="home" required></div>
 <div><label for="away">Squadra ospite</label><input id="away" required></div>
 <div><label for="homeSets">Set squadra casa</label><input id="homeSets" type="number" min="0" max="5" required></div>
 <div><label for="awaySets">Set squadra ospite</label><input id="awaySets" type="number" min="0" max="5" required></div>
 <div style="grid-column:1/-1"><label for="setScores">Punteggi set (facoltativo)</label><input id="setScores" placeholder="25-20, 22-25, 25-18, 25-21"></div>
 <div style="grid-column:1/-1"><label for="venue">Palestra / indirizzo</label><input id="venue" placeholder="Palestra e indirizzo"></div>
+<div style="grid-column:1/-1"><label for="fase">Fase (facoltativo)</label><input id="fase" list="fasi" placeholder="Es. Ottavi di finale, Semifinale, Finale 3°/4° posto"></div>
 </div>
+<datalist id="fasi"><option value="Girone"><option value="Ottavi di finale"><option value="Quarti di finale"><option value="Semifinale"><option value="Finale"><option value="Finale 3°/4° posto"><option value="Finale 5°/6° posto"></datalist>
+<datalist id="elencoTornei"></datalist>
+<fieldset class="extra-box" id="boxExtra" hidden>
+<legend>Amichevole o torneo</legend>
+<div class="grid">
+<div style="grid-column:1/-1" id="boxTorneo"><label for="torneo">Nome del torneo</label><input id="torneo" list="elencoTornei" placeholder="Es. Torneo di Natale"></div>
+<div><label for="formulaTipo">Formula di gioco</label><select id="formulaTipo"><option value="meglio5">Al meglio dei 5 set (come i campionati)</option><option value="meglio3">Al meglio dei 3 set</option><option value="fissi">Numero fisso di set</option></select></div>
+<div id="boxNumSet"><label for="numSet">Set da giocare</label><input id="numSet" type="number" min="1" max="5" value="2"></div>
+<div><label for="puntiSet">Punti per set</label><input id="puntiSet" type="number" min="5" max="40" value="25"></div>
+<div><label for="puntiUltimo">Punti dell'ultimo set</label><input id="puntiUltimo" type="number" min="5" max="40" value="15"></div>
+<div style="grid-column:1/-1"><label class="check-riga"><input type="checkbox" id="conclusa"> Partita conclusa anche se non sono stati giocati tutti i set previsti (ad esempio partita a tempo)</label></div>
+<div style="grid-column:1/-1" id="boxPiazz"><label for="piazzamento">Piazzamento finale LVT nel torneo (facoltativo, vale per tutte le partite del torneo)</label><input id="piazzamento" placeholder="Es. 2° posto"></div>
+</div>
+<p class="muted">Se la formula non è ancora nota si può lasciare quella dei campionati e modificarla in seguito. Con un numero fisso di set è possibile il pareggio.</p>
+</fieldset>
 <div class="actions"><button type="submit">Salva partita</button><button class="secondary" type="button" id="resetBtn">Annulla</button></div>
 </form>
 <div class="status" id="status" role="status"></div>
@@ -160,7 +177,35 @@ async function request(path, options={}) {
   if(!response.ok) throw new Error(data.error||("Errore HTTP "+response.status));
   return data;
 }
-function isCompleted(m){return Number(m.setCasa)>=3 || Number(m.setOspite)>=3;}
+// ================= COMPETIZIONI E FORMULA DI GIOCO =================
+// Campionati PGS e FIPAV: al meglio dei 5 set. Amichevoli e tornei: formula impostata nel modulo della partita.
+const UFF=["PGS","FIPAV"];
+function compDi(c){const n=String(c||"").trim().toUpperCase();return n==="PGS"?"PGS":/^AMICHEVOL/.test(n)?"AMICHEVOLE":/^TORNE/.test(n)?"TORNEO":"FIPAV";}
+function formulaM(m){const f={tipo:"meglio",set:5,punti:25,ultimo:15,...((m&&m.formula)||{})};f.tipo=f.tipo==="fissi"?"fissi":"meglio";f.set=Math.max(1,Math.min(5,+f.set||5));f.punti=+f.punti||25;f.ultimo=+f.ultimo||f.punti;return f;}
+function isCompleted(m){const c=compDi(m.competizione),a=Number(m.setCasa)||0,b=Number(m.setOspite)||0;
+  if(UFF.includes(c))return a>=3||b>=3;
+  if(m.conclusa)return true;
+  const f=formulaM(m);return f.tipo==="fissi"?a+b>=f.set:Math.max(a,b)>=Math.ceil(f.set/2);}
+function etichettaComp(m){const c=compDi(m.competizione);
+  return [c==="AMICHEVOLE"?"Amichevole":c==="TORNEO"?`Torneo «${m.torneo||"senza nome"}»`:c,m.fase].filter(Boolean).join(" · ");}
+function descrComp(m){const c=compDi(m.competizione);return c==="AMICHEVOLE"?" amichevole":c==="TORNEO"?` del torneo «${m.torneo||""}»`:" "+c;}
+let tornei=[];   // [{nome, piazzamento}]
+const piazzDi=n=>{const t=tornei.find(x=>String(x.nome).trim().toUpperCase()===String(n||"").trim().toUpperCase());return t?t.piazzamento||"":"";};
+function aggiornaCampiComp(){
+  const c=$("competition").value,ex=!UFF.includes(c);
+  $("boxExtra").hidden=!ex;$("boxTorneo").hidden=$("boxPiazz").hidden=c!=="TORNEO";$("torneo").required=c==="TORNEO";
+  $("game").placeholder=ex?"Facoltativo":"1443";
+  $("boxNumSet").hidden=$("formulaTipo").value!=="fissi";
+  $("elencoTornei").innerHTML=[...new Set(matches.map(m=>m.torneo).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join("");
+}
+function compilaFormula(m){const f=formulaM(m);
+  $("formulaTipo").value=f.tipo==="fissi"?"fissi":f.set===3?"meglio3":"meglio5";
+  $("numSet").value=f.tipo==="fissi"?f.set:2;$("puntiSet").value=f.punti;$("puntiUltimo").value=f.ultimo;$("conclusa").checked=!!m.conclusa;}
+function leggiFormula(){const t=$("formulaTipo").value,punti=Math.max(5,+$("puntiSet").value||25);
+  return {tipo:t==="fissi"?"fissi":"meglio",set:t==="fissi"?Math.max(1,Math.min(5,+$("numSet").value||2)):t==="meglio3"?3:5,punti,ultimo:Math.max(5,+$("puntiUltimo").value||punti)};}
+$("competition").onchange=aggiornaCampiComp;
+$("formulaTipo").onchange=()=>{const t=$("formulaTipo").value;$("puntiUltimo").value=t==="fissi"?($("puntiSet").value||25):15;aggiornaCampiComp();};
+$("torneo").onchange=()=>{const p=piazzDi($("torneo").value);if(p)$("piazzamento").value=p;};
 // ================= CONFRONTO CON I SITI UFFICIALI =================
 let ufficiali={};   // "FIPAV-50575" -> partita ufficiale
 const LVT_RE=/LISSONE VOLLEY TEAM|BAREGGIA|\bLVT\b/i;
@@ -184,7 +229,7 @@ async function usaUfficiale(id,r){
   const old=JSON.parse(JSON.stringify(matches));
   const m=matches.find(x=>String(x.id)===String(id));if(!m)return;
   Object.assign(m,{setCasa:r.setCasa,setOspite:r.setOspite,punteggiSet:r.punteggiSet});
-  try{await request("results",{method:"PUT",body:JSON.stringify({password,partite:matches,allenamenti:allen})});render();showStatus("Risultato allineato a quello ufficiale.");}
+  try{await request("results",{method:"PUT",body:JSON.stringify({password,partite:matches,allenamenti:allen,tornei})});render();showStatus("Risultato allineato a quello ufficiale.");}
   catch(e){matches=old;render();showStatus("Salvataggio non riuscito: "+e.message,true);}
 }
 function render(){
@@ -199,7 +244,7 @@ function render(){
   const div=document.createElement("div");div.className="item"+(isCompleted(m)?" completed":"");div.dataset.matchId=String(m.id);
   if(isCompleted(m)){const badge=document.createElement("span");badge.className="completed-label";badge.textContent="PARTITA CONCLUSA";div.append(badge);}
   const title=document.createElement("strong");title.className="match-title";title.textContent=`${m.data||"Data da definire"} · ${m.ora||"Ora da definire"} — ${m.squadraCasa} ${m.setCasa} - ${m.setOspite} ${m.squadraOspite}`;div.append(title);
-  const info=document.createElement("p");info.className="muted";info.textContent=[m.gara?"Gara "+m.gara:"",m.competizione,(m.punteggiSet||[]).join(" · "),m.campo].filter(Boolean).join(" | ");div.append(info);
+  const info=document.createElement("p");info.className="muted";info.textContent=[m.gara?"Gara "+m.gara:"",etichettaComp(m),(m.punteggiSet||[]).join(" · "),m.campo].filter(Boolean).join(" | ");div.append(info);
   const gg=m.data?Math.round((new Date(m.data+"T12:00")-new Date(isoData(new Date())+"T12:00"))/864e5):99;
   const uffK=ufficiali[`${String(m.competizione||"").toUpperCase()}-${m.gara}`];
   const uffFinita=uffK&&uffK.setCasa!=null&&Math.max(+uffK.setCasa,+uffK.setOspite)===3;
@@ -243,6 +288,7 @@ async function loginWithPassword(candidate, automatic=false){
   const [d]=await Promise.all([request("results"),caricaUfficiali()]);
   aggiornaAvvisiAdmin.scadenza=d._tokenScadenza||"";
   matches=Array.isArray(d.partite)?d.partite:[];
+  tornei=Array.isArray(d.tornei)?d.tornei.filter(t=>t&&t.nome):[];
   allen=d.allenamenti&&Array.isArray(d.allenamenti.serie)?d.allenamenti:JSON.parse(JSON.stringify(ALLENAMENTI_PREDEFINITI));
   if(!Array.isArray(allen.eccezioni)) allen.eccezioni=[];
   // Conserva la password soltanto nella sessione della scheda, non in modo permanente.
@@ -297,7 +343,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 function allenStatus(msg) { $("allenStatus").textContent = msg; }
 
 async function salvaAllen(descrizione) {
-  const res = await request("results", { method: "PUT", body: JSON.stringify({ password, partite: matches, allenamenti: allen }) });
+  const res = await request("results", { method: "PUT", body: JSON.stringify({ password, partite: matches, allenamenti: allen, tornei }) });
   if (!res.allenamenti) throw new Error("salvataggio degli allenamenti non disponibile. Riprovare più tardi.");
   allen = res.allenamenti;
   allenStatus(descrizione + " ✔");
@@ -660,19 +706,30 @@ $("matchForm").onsubmit=async e=>{
  e.preventDefault();
  const id=$("matchId").value||((matches.reduce((n,m)=>Math.max(n,Number(m.id)||0),0))+1);
  const existing=matches.find(x=>String(x.id)===String(id))||{};
- const m={...existing,id:Number(id),data:$("date").value,ora:$("time").value.trim(),gara:$("game").value.trim(),competizione:$("competition").value.trim(),squadraCasa:$("home").value.trim(),squadraOspite:$("away").value.trim(),setCasa:Number($("homeSets").value),setOspite:Number($("awaySets").value),punteggiSet:$("setScores").value.split(",").map(s=>s.trim()).filter(Boolean),campo:$("venue").value.trim()};
- const oldMatches=JSON.parse(JSON.stringify(matches));
+ const comp=$("competition").value,ex=!UFF.includes(comp);
+ if(comp==="TORNEO"&&!$("torneo").value.trim()){showStatus("Indicare il nome del torneo.");$("torneo").focus();return;}
+ const m={...existing,id:Number(id),data:$("date").value,ora:$("time").value.trim(),gara:$("game").value.trim(),competizione:comp,squadraCasa:$("home").value.trim(),squadraOspite:$("away").value.trim(),setCasa:Number($("homeSets").value),setOspite:Number($("awaySets").value),punteggiSet:$("setScores").value.split(",").map(s=>s.trim()).filter(Boolean),campo:$("venue").value.trim()};
+ ["torneo","fase","formula","conclusa"].forEach(k=>delete m[k]);
+ if($("fase").value.trim())m.fase=$("fase").value.trim();
+ if(ex){if(comp==="TORNEO")m.torneo=$("torneo").value.trim();m.formula=leggiFormula();if($("conclusa").checked)m.conclusa=true;}
+ const oldMatches=JSON.parse(JSON.stringify(matches)),oldTornei=JSON.parse(JSON.stringify(tornei));
+ if(m.torneo){const pz=$("piazzamento").value.trim();tornei=tornei.filter(t=>String(t.nome).trim().toUpperCase()!==m.torneo.toUpperCase());if(pz)tornei.push({nome:m.torneo,piazzamento:pz});}
  const idx=matches.findIndex(x=>String(x.id)===String(m.id));if(idx>=0)matches[idx]=m;else matches.push(m);
- try{await request("results",{method:"PUT",body:JSON.stringify({password,partite:matches,allenamenti:allen})});activeEditId=null;resetFields();render();showStatus("Modifiche salvate.");
+ tornei=tornei.filter(t=>matches.some(x=>x.torneo&&String(x.torneo).trim().toUpperCase()===String(t.nome).trim().toUpperCase()));
+ try{const res=await request("results",{method:"PUT",body:JSON.stringify({password,partite:matches,allenamenti:allen,tornei})});activeEditId=null;resetFields();render();
+  const salvata=(res.partite||[]).find(x=>String(x.id)===String(m.id));
+  showStatus(salvata&&((m.formula&&!salvata.formula)||(m.fase&&!salvata.fase))
+    ?"Partita salvata, ma senza nome del torneo, fase e formula di gioco: il servizio di salvataggio non è ancora aggiornato. Aggiornarlo e salvare di nuovo la partita."
+    :"Modifiche salvate.");
   const nuova=!existing.id, cambiata=!nuova&&(existing.data!==m.data||String(existing.ora||"")!==m.ora||String(existing.campo||"")!==m.campo);
-  if((nuova||cambiata)&&!isCompleted(m)&&(m.data||"")>=isoData(new Date())) proponiNotifica("LVT · "+(nuova?"Nuova partita":"Variazione calendario"),`${nuova?"Nuova partita":"Variazione partita"}${m.competizione?" "+m.competizione:""}: ${m.squadraCasa} – ${m.squadraOspite}, ${descriviQuando(m)}${m.campo?", "+m.campo:""}.`);}
- catch(err){matches=oldMatches;render();showStatus(err.message==="Password errata"
+  if((nuova||cambiata)&&!isCompleted(m)&&(m.data||"")>=isoData(new Date())) proponiNotifica("LVT · "+(nuova?"Nuova partita":"Variazione calendario"),`${nuova?"Nuova partita":"Variazione partita"}${descrComp(m)}${m.fase?` (${m.fase})`:""}: ${m.squadraCasa} – ${m.squadraOspite}, ${descriviQuando(m)}${m.campo?", "+m.campo:""}.`);}
+ catch(err){matches=oldMatches;tornei=oldTornei;render();showStatus(err.message==="Password errata"
   ? "Salvataggio non riuscito: password non riconosciuta. Uscire e accedere di nuovo."
   : "Salvataggio non riuscito: "+err.message);}
 };
 function editMatch(id){const m=matches.find(x=>String(x.id)===String(id));if(!m)return;
- $("matchId").value=m.id;$("date").value=m.data||"";$("time").value=m.ora||"";$("game").value=m.gara||"";$("venue").value=m.campo||"";$("competition").value=m.competizione||"";$("home").value=m.squadraCasa||"";$("away").value=m.squadraOspite||"";$("homeSets").value=m.setCasa??0;$("awaySets").value=m.setOspite??0;$("setScores").value=(m.punteggiSet||[]).join(", ");$("formTitle").textContent="Modifica partita";activeEditId=String(id);showStatus("");render();$("editor").scrollIntoView({behavior:"smooth",block:"start"});}
-async function deleteMatch(id){if(!confirm("Eliminare questa partita?"))return;const old=JSON.parse(JSON.stringify(matches));matches=matches.filter(x=>String(x.id)!==String(id));try{await request("results",{method:"PUT",body:JSON.stringify({password,partite:matches,allenamenti:allen})});if(String(activeEditId)===String(id)){activeEditId=null;resetFields();}render();showStatus("Partita eliminata.");
+ $("matchId").value=m.id;$("date").value=m.data||"";$("time").value=m.ora||"";$("game").value=m.gara||"";$("venue").value=m.campo||"";$("competition").value=compDi(m.competizione);$("fase").value=m.fase||"";$("torneo").value=m.torneo||"";$("piazzamento").value=piazzDi(m.torneo);compilaFormula(m);aggiornaCampiComp();$("home").value=m.squadraCasa||"";$("away").value=m.squadraOspite||"";$("homeSets").value=m.setCasa??0;$("awaySets").value=m.setOspite??0;$("setScores").value=(m.punteggiSet||[]).join(", ");$("formTitle").textContent="Modifica partita";activeEditId=String(id);showStatus("");render();$("editor").scrollIntoView({behavior:"smooth",block:"start"});}
+async function deleteMatch(id){if(!confirm("Eliminare questa partita?"))return;const old=JSON.parse(JSON.stringify(matches));matches=matches.filter(x=>String(x.id)!==String(id));try{await request("results",{method:"PUT",body:JSON.stringify({password,partite:matches,allenamenti:allen,tornei})});if(String(activeEditId)===String(id)){activeEditId=null;resetFields();}render();showStatus("Partita eliminata.");
  const t=old.find(x=>String(x.id)===String(id));if(t&&!isCompleted(t)&&(t.data||"")>=isoData(new Date()))proponiNotifica("LVT · Partita annullata",`Partita annullata: ${t.squadraCasa} – ${t.squadraOspite} di ${descriviQuando(t)}.`);}catch(e){matches=old;render();showStatus("Errore: "+e.message);}}
 $("promAttivi").onchange=async e=>{const att=e.target.checked;
   try{await request("promemoria",{method:"POST",body:JSON.stringify({password,attivi:att})});$("notifStatus").textContent=att?"Promemoria automatici attivati.":"Promemoria automatici disattivati.";}
@@ -693,7 +750,7 @@ function variazioneUfficiale(m){   // data/ora diverse tra calendario ufficiale 
 async function applicaVariazione(id,v){
   const old=JSON.parse(JSON.stringify(matches)),m=matches.find(x=>String(x.id)===String(id));if(!m)return;
   m.data=v.data;m.ora=v.ora;
-  try{await request("results",{method:"PUT",body:JSON.stringify({password,partite:matches,allenamenti:allen})});render();showStatus("Data e orario aggiornati dal calendario ufficiale.");
+  try{await request("results",{method:"PUT",body:JSON.stringify({password,partite:matches,allenamenti:allen,tornei})});render();showStatus("Data e orario aggiornati dal calendario ufficiale.");
     proponiNotifica("LVT · Variazione calendario",`Variazione partita${m.competizione?" "+m.competizione:""}: ${m.squadraCasa} – ${m.squadraOspite}, ${descriviQuando(m)}${m.campo?", "+m.campo:""}.`);}
   catch(e){matches=old;render();showStatus("Salvataggio non riuscito: "+e.message,true);}
 }
@@ -784,7 +841,7 @@ async function caricaNotifiche(){
     $("promLista").innerHTML=(r.promemoria||[]).length?"Ultimi promemoria inviati:<br>"+r.promemoria.map(x=>`${qd(x.ts)} — ${esc(x.testo)}`).join("<br>"):"Nessun promemoria inviato finora.";}
   catch(e){$("notifLista").innerHTML=`<p class="status">Servizio comunicazioni non disponibile: ${esc(e.message)}.</p>`;}
 }
-function resetFields(){$("matchForm").reset();$("matchId").value="";$("formTitle").textContent="Aggiungi partita";}
+function resetFields(){$("matchForm").reset();$("matchId").value="";$("formTitle").textContent="Aggiungi partita";aggiornaCampiComp();}
 function resetForm(){activeEditId=null;resetFields();render();showStatus("");$("editor").scrollIntoView({behavior:"smooth",block:"start"});}
 $("resetBtn").onclick=resetForm;
 $("logoutBtn").onclick=()=>{password="";try{sessionStorage.removeItem("lvtAdminPassword");}catch{}matches=[];activeEditId=null;$("password").value="";$("editor").hidden=true;$("matchesPanel").hidden=true;$("allenPanel").hidden=true;$("statPanel").hidden=true;$("notifPanel").hidden=true;$("avvisiAdmin").innerHTML="";$("proposta").hidden=true;$("barraAdmin").hidden=true;$("loginPanel").hidden=false;$("editorHome").append($("editor"));showStatus("");};

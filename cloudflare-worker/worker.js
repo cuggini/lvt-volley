@@ -65,7 +65,8 @@ export default {
       setCasa: Number(m.setCasa || 0),
       setOspite: Number(m.setOspite || 0),
       punteggiSet: Array.isArray(m.punteggiSet) ? m.punteggiSet.map(String) : [],
-      campo: String(m.campo || "")
+      campo: String(m.campo || ""),
+      ...extraPartita(m)
     }));
     try {
       let current = null;
@@ -78,7 +79,13 @@ export default {
       else if (current) {
         try { allenamenti = JSON.parse(decodeURIComponent(escape(atob(current.content.replace(/\n/g, ""))))).allenamenti; } catch {}
       }
-      const dati = { partite: clean, ...(allenamenti ? { allenamenti } : {}) };
+      // Tornei (piazzamento finale): come per gli allenamenti, se l'admin non li manda tengo quelli presenti
+      let tornei;
+      if (body.tornei !== undefined) tornei = pulisciTornei(body.tornei);
+      else if (current) {
+        try { tornei = JSON.parse(decodeURIComponent(escape(atob(current.content.replace(/\n/g, ""))))).tornei; } catch {}
+      }
+      const dati = { partite: clean, ...(allenamenti ? { allenamenti } : {}), ...(tornei && tornei.length ? { tornei } : {}) };
       const content = btoa(unescape(encodeURIComponent(JSON.stringify(dati, null, 2) + "\n")));
       const api = `https://api.github.com/repos/${env.GH_OWNER}/${env.GH_REPO}/contents/${JSON_PATH}`;
       const resp = await fetch(api, {
@@ -92,7 +99,7 @@ export default {
         })
       });
       if (!resp.ok) throw new Error(`${resp.status} ${await resp.text()}`);
-      return json({ ok: true, partite: clean, ...(allenamenti ? { allenamenti } : {}) }, 200, cors);
+      return json({ ok: true, partite: clean, ...(allenamenti ? { allenamenti } : {}), ...(tornei ? { tornei } : {}) }, 200, cors);
     } catch (e) {
       return json({ error: "Scrittura su GitHub fallita: " + e.message }, 502, cors);
     }
@@ -357,12 +364,15 @@ async function gestisciLive(request, env, cors, path) {
       return json({ ok: true }, 200, cors);
     }
     if (path === "/live/fine") {   // salva il risultato finale nel file del sito e chiude la diretta
-      const chiusi = d.set.filter(([x, y], i) => Math.max(x, y) >= (i === 4 ? 15 : 25) && Math.abs(x - y) >= 2);
-      const setCasa = chiusi.filter(([x, y]) => x > y).length, setOspite = chiusi.length - setCasa;
-      let partita;
+      let partita, chiusi = [], setCasa = 0, setOspite = 0;
       await modificaFile(env, dati => {
         partita = (dati.partite || []).find(m => Number(m.id) === d.id);
         if (!partita) throw new Error("partita non trovata");
+        // campionati: valgono i set chiusi secondo la formula; amichevoli e tornei: tutti i set giocati, partita conclusa
+        const f = formulaDi(partita), extra = !UFFICIALI.includes(compDi(partita.competizione));
+        chiusi = d.set.filter((s, i) => extra ? s[0] !== s[1] : setChiuso(f, s, i));
+        setCasa = chiusi.filter(([x, y]) => x > y).length; setOspite = chiusi.length - setCasa;
+        if (extra) partita.conclusa = true;
         partita.setCasa = setCasa; partita.setOspite = setOspite;
         partita.punteggiSet = chiusi.map(([x, y]) => `${x}-${y}`);
         return "Risultato finale dal campo";
@@ -372,7 +382,7 @@ async function gestisciLive(request, env, cors, path) {
         .bind(d.id, JSON.stringify({ id: d.id, set: chiusi, finita: true }), Date.now()).run();
       let notifica = null;
       if (b.notifica) {
-        await creaNotifica(env, `LVT · Risultato finale ${partita.competizione || ""}`.trim(),
+        await creaNotifica(env, `LVT · Risultato finale ${nomeComp(partita)}`.trim(),
           `${partita.squadraCasa} ${setCasa}-${setOspite} ${partita.squadraOspite} (${partita.punteggiSet.join(", ")})`);
         notifica = await inviaLotto(env, 0);
       }
@@ -391,6 +401,31 @@ async function modificaFile(env, cambia) {   // legge risultati.json da GitHub, 
     body: JSON.stringify({ message: messaggio, content, branch: env.GH_BRANCH || "main", sha: current.sha })
   });
   if (!resp.ok) throw new Error(`${resp.status} ${await resp.text()}`);
+}
+
+// ================= COMPETIZIONI, AMICHEVOLI E TORNEI =================
+// Campionati PGS e FIPAV: al meglio dei 5 set (a 25, quinto a 15). Amichevoli e tornei: formula impostata nell'admin.
+const UFFICIALI = ["PGS", "FIPAV"];
+const compDi = c => { const n = String(c || "").trim().toUpperCase(); return n === "PGS" ? "PGS" : /^AMICHEVOL/.test(n) ? "AMICHEVOLE" : /^TORNE/.test(n) ? "TORNEO" : "FIPAV"; };
+const nomeComp = m => { const c = compDi(m.competizione); return c === "AMICHEVOLE" ? "Amichevole" : c === "TORNEO" ? `Torneo${m.torneo ? " " + m.torneo : ""}` : c; };
+function formulaDi(m) {
+  const x = m && m.formula && typeof m.formula === "object" ? m.formula : {};
+  const set = Math.max(1, Math.min(5, Number(x.set) || 5)), punti = Math.max(5, Math.min(99, Number(x.punti) || 25));
+  return { tipo: x.tipo === "fissi" ? "fissi" : "meglio", set, punti, ultimo: Math.max(5, Math.min(99, Number(x.ultimo) || (x.punti ? punti : 15))) };
+}
+const setChiuso = (f, [a, b], i) => Math.max(a, b) >= (i === f.set - 1 ? f.ultimo : f.punti) && Math.abs(a - b) >= 2;
+function extraPartita(m) {   // campi facoltativi: fase (anche per i campionati), torneo, formula e partita conclusa
+  const out = {}, c = compDi(m.competizione), extra = !UFFICIALI.includes(c);
+  if (m.fase) out.fase = String(m.fase).slice(0, 60);
+  if (extra && c === "TORNEO" && m.torneo) out.torneo = String(m.torneo).slice(0, 80);
+  if (extra && m.formula) out.formula = formulaDi(m);
+  if (extra && m.conclusa) out.conclusa = true;
+  return out;
+}
+function pulisciTornei(t) {
+  return (Array.isArray(t) ? t : []).filter(x => x && x.nome)
+    .map(x => ({ nome: String(x.nome).slice(0, 80), piazzamento: String(x.piazzamento || "").slice(0, 40) }))
+    .filter(x => x.piazzamento);
 }
 
 function pulisciAllenamenti(a) {
@@ -457,7 +492,7 @@ async function giroPromemoria(env) {
     const chiave = `${m.id}-${m.data}-${m.ora}-${tipo}`;
     if (await env.DB.prepare(`SELECT 1 FROM promemoria_inviati WHERE chiave = ?`).bind(chiave).first()) continue;
     const quando = `Oggi alle ore ${String(m.ora).replace(":", ".")}`;
-    const testo = `${quando}: ${m.squadraCasa} – ${m.squadraOspite}${m.competizione ? ` (${m.competizione})` : ""}.${m.campo ? ` Palestra: ${m.campo}.` : ""}`;
+    const testo = `${quando}: ${m.squadraCasa} – ${m.squadraOspite} (${nomeComp(m)}).${m.campo ? ` Palestra: ${m.campo}.` : ""}`;
     await env.DB.prepare(`INSERT INTO promemoria_inviati (chiave, ts) VALUES (?, ?)`).bind(chiave, Date.now()).run();
     await creaNotifica(env, "LVT · Promemoria partita", testo, "promemoria", `${SITO}?partita=${m.id}`);
     const r = await inviaLotto(env, 0);
@@ -524,12 +559,13 @@ async function calendarioIcs(url) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(m.data || "")) continue;
     const inizio = minutiOra(m.ora), giocata = Number(m.setCasa) || Number(m.setOspite);
     const titolo = giocata ? `${m.squadraCasa} ${m.setCasa}-${m.setOspite} ${m.squadraOspite}` : `${m.squadraCasa} – ${m.squadraOspite}`;
-    const desc = [`Campionato ${m.competizione || ""} U15F${m.gara ? ` · Gara n. ${m.gara}` : ""}`,
+    const c = compDi(m.competizione);
+    const desc = [`${UFFICIALI.includes(c) ? `Campionato ${c}` : nomeComp(m)} U15F${m.fase ? ` · ${m.fase}` : ""}${m.gara ? ` · Gara n. ${m.gara}` : ""}`,
       giocata && (m.punteggiSet || []).length ? `Parziali: ${m.punteggiSet.join(", ")}` : "", `Dettagli: ${SITO}`].filter(Boolean).join("\n");
     righe.push("BEGIN:VEVENT", `UID:partita-${m.id}@lvt-volley`, `DTSTAMP:${adesso}`,
       ...(inizio === null ? [`DTSTART;VALUE=DATE:${m.data.replace(/-/g, "")}`]
         : [`DTSTART;TZID=Europe/Rome:${icsData(m.data, inizio)}`, `DTEND;TZID=Europe/Rome:${icsData(m.data, inizio + 120)}`]),
-      `SUMMARY:${icsTesto(`🏐 ${titolo}${m.competizione ? ` (${m.competizione})` : ""}`)}`,
+      `SUMMARY:${icsTesto(`🏐 ${titolo} (${nomeComp(m)})`)}`,
       ...(m.campo ? [`LOCATION:${icsTesto(m.campo)}`] : []), `DESCRIPTION:${icsTesto(desc)}`, `URL:${SITO}`);
     if (!giocata && inizio !== null) righe.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsTesto(`Partita: ${titolo}`)}`, "TRIGGER:-PT90M", "END:VALARM");
     righe.push("END:VEVENT");

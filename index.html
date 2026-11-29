@@ -45,12 +45,15 @@
     --accent: #ff6b1a; --win: #1f9d55; --lose: #d64545;
     --pgs: #f5c400; --pgs-bg: #fff8d6; --pgs-text: #6b5400; --pgs-ink: #3d3000;
     --fipav: #1e5bd8; --fipav-bg: #e5eeff; --fipav-text: #1e4aa8; --fipav-ink: #ffffff;
+    --amich: #12a37a; --amich-bg: #e2f6ee; --amich-text: #0b6b4f; --amich-ink: #ffffff;
+    --torneo: #7b3fc4; --torneo-bg: #f0e7fb; --torneo-text: #5a2a98; --torneo-ink: #ffffff;
     --empty-cell: rgba(234,238,245,.88);
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #10141c; --card: #1a202b; --text: #e8ecf3; --muted: #8d97ab; --line: #2a3242;
       --pgs-bg: #3a3210; --pgs-text: #ffdd55; --fipav-bg: #16264a; --fipav-text: #8fb3ff;
+      --amich-bg: #0f3a2e; --amich-text: #6fdcb6; --torneo-bg: #2c1d45; --torneo-text: #c8a6ff;
       --empty-cell: rgba(32,39,52,.88);
     }
   }
@@ -114,11 +117,19 @@
     padding: 14px; margin-bottom: 12px; border-left: 5px solid var(--line); }
   .match.pgs { border-left-color: var(--pgs); }
   .match.fipav { border-left-color: var(--fipav); }
+  .match.amichevole { border-left-color: var(--amich); }
+  .match.torneo { border-left-color: var(--torneo); }
+  .sotto-tit { font-size: .78rem; font-weight: 600; color: var(--muted); margin-top: 6px; }
+  .match.torneo .sotto-tit { color: var(--torneo-text); }
+  .match.amichevole .sotto-tit { color: var(--amich-text); }
   .match.next { box-shadow: 0 0 0 2px var(--accent); }
   .meta { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; font-size: .78rem; color: var(--muted); }
   .badge { font-weight: 700; font-size: .7rem; padding: 2px 8px; border-radius: 6px; letter-spacing: .5px; }
   .badge.pgs { background: var(--pgs-bg); color: var(--pgs-text); }
   .badge.fipav { background: var(--fipav-bg); color: var(--fipav-text); }
+  .badge.amichevole { background: var(--amich-bg); color: var(--amich-text); }
+  .badge.torneo { background: var(--torneo-bg); color: var(--torneo-text); }
+  .badge.pari { background: #8d95a3; color: #fff; }
   .badge.next { background: var(--accent); color: #fff; }
   .badge.win { background: var(--win); color: #fff; }
   .badge.lose { background: var(--lose); color: #fff; }
@@ -178,6 +189,8 @@
   .cell.has { cursor: pointer; font-weight: 700; }
   .cell.pgs { background: var(--pgs); color: var(--pgs-ink); }
   .cell.fipav { background: var(--fipav); color: var(--fipav-ink); }
+  .cell.amichevole { background: var(--amich); color: var(--amich-ink); }
+  .cell.torneo { background: var(--torneo); color: var(--torneo-ink); }
   .cell.dim { opacity: .28; }
   /* allenamenti: grigi, ben distinti dalle partite */
   .cell.allen { background: #c9ced6; color: #3d4450; border: 1px dashed #8d95a3; }
@@ -202,6 +215,7 @@
   .esito.win { background: var(--win); }
   .esito.lose { background: var(--lose); }
   .esito.live { background: var(--accent); }
+  .esito.pari { background: #8d95a3; }
   .foglio .in-corso { color: var(--accent, #ff6b1a); }
   body.retro .aggiornato { font-size: 1rem; text-transform: uppercase; }
 
@@ -299,6 +313,10 @@
     background: repeating-linear-gradient(-35deg, rgba(242,194,0,.75) 0 2px, rgba(242,194,0,.28) 2px 5px); }
   body.retro .cell.fipav { color: #1c2f7a; border-color: var(--blu);
     background: repeating-linear-gradient(-35deg, rgba(47,75,181,.55) 0 2px, rgba(47,75,181,.14) 2px 5px); }
+  body.retro .cell.amichevole { color: #0b5e45; border-color: #12a37a;
+    background: repeating-linear-gradient(-35deg, rgba(18,163,122,.55) 0 2px, rgba(18,163,122,.14) 2px 5px); }
+  body.retro .cell.torneo { color: #4a2280; border-color: #7b3fc4;
+    background: repeating-linear-gradient(-35deg, rgba(123,63,196,.5) 0 2px, rgba(123,63,196,.13) 2px 5px); }
   body.retro .cell .info { font-weight: 400; font-size: .85rem; }
   body.retro .cell .ha { font-weight: 400; font-size: .75rem; opacity: 1; }
   body.retro .cell.today { outline-color: var(--rosso); }
@@ -307,6 +325,8 @@
   /* schede (pannello dettaglio) in retro */
   body.retro .match { background: var(--card); border: 2px solid var(--grigio); border-left-width: 6px; border-radius: 4px; }
   body.retro .match.pgs { border-left-color: var(--pgs); } body.retro .match.fipav { border-left-color: var(--fipav); }
+  body.retro .match.amichevole { border-left-color: var(--amich); } body.retro .match.torneo { border-left-color: var(--torneo); }
+  body.retro .sotto-tit { font-weight: 400; font-size: .95rem; }
   body.retro .meta, body.retro .team, body.retro .center, body.retro .set, body.retro .campo { font-family: inherit; }
   body.retro .team { font-weight: 400; font-size: 1.15rem; text-transform: uppercase; color: var(--blu); }
   body.retro .team.me { color: var(--rosso); }
@@ -369,6 +389,9 @@
   body.retro .estesa-btn, body.retro .pag-estesa button { background: transparent; border-radius: 4px; color: var(--blu); border-color: var(--blu); }
   body.retro .estesa-btn[aria-pressed="true"], body.retro .pag-estesa button[aria-selected="true"] { background: var(--blu); color: #fff; }
   .tab-classifica.pgs { border-left-color: var(--pgs); }
+  .tab-classifica.torneo { border-left-color: var(--torneo); } .tab-classifica.amichevole { border-left-color: var(--amich); }
+  .fonte.torneo { border-left-color: var(--torneo); }
+  #filters button[data-f="EXTRA"] { line-height: 1.05; }
   .classifica { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9rem; }
   .classifica th { font-size: .7rem; text-transform: uppercase; letter-spacing: .4px; color: var(--muted);
     padding: 9px 4px; text-align: center; border-bottom: 1px solid var(--line); }
@@ -648,6 +671,7 @@
     <button data-f="TUTTE" class="active">Tutte</button>
     <button data-f="PGS">PGS</button>
     <button data-f="FIPAV">FIPAV</button>
+    <button data-f="EXTRA">Amichevoli<br>e tornei</button>
   </div>
   <div class="seg views" id="views">
     <button data-v="agenda" class="active">Agenda</button>
@@ -732,21 +756,48 @@
     return new Date(y, +m[2] - 1, +m[1]);
   }
 
-  function parseRisultato(r) {
+  // ---------- FORMULA DI GIOCO ----------
+  // Campionati: al meglio dei 5 set, set a 25 e quinto a 15. Amichevoli e tornei: formula impostata nell'admin
+  // (al meglio dei 3 o dei 5 set, oppure un numero fisso di set) ed eventuale "partita conclusa" manuale.
+  const UFFICIALI = ["PGS", "FIPAV"], ufficiale = c => UFFICIALI.includes(c);
+  const ETICHETTA = { PGS: "PGS", FIPAV: "FIPAV", AMICHEVOLE: "AMICHEVOLE", TORNEO: "TORNEO" };
+  const SIGLA = { PGS: "PGS", FIPAV: "FIPAV", AMICHEVOLE: "AMI.", TORNEO: "TOR." };
+  const campDi = c => { const n = norm(String(c || "")); return n === "PGS" ? "PGS" : /^AMICHEVOL/.test(n) ? "AMICHEVOLE" : /^TORNE/.test(n) ? "TORNEO" : "FIPAV"; };
+  const FORMULA_BASE = { tipo: "meglio", set: 5, punti: 25, ultimo: 15 };
+  function formulaDi(m) {
+    const x = m && m.formula && typeof m.formula === "object" ? m.formula : {};
+    const f = { ...FORMULA_BASE, ...x };
+    f.tipo = f.tipo === "fissi" ? "fissi" : "meglio";
+    f.set = Math.max(1, Math.min(5, Number(f.set) || 5));
+    f.punti = Math.max(5, Number(f.punti) || 25);
+    f.ultimo = Math.max(5, Number(f.ultimo) || f.punti);
+    return f;
+  }
+  const ORDINALE = ["primo", "secondo", "terzo", "quarto", "quinto"];
+  function testoFormula(f) {   // descrizione breve, solo se diversa dalla formula dei campionati
+    if (!f || (f.tipo === "meglio" && f.set === 5 && f.punti === 25 && f.ultimo === 15)) return "";
+    const base = f.tipo === "fissi" ? (f.set === 1 ? `set unico a ${f.ultimo}` : `${f.set} set fissi a ${f.punti}`) : `al meglio dei ${f.set} set a ${f.punti}`;
+    return base + (f.set > 1 && f.ultimo !== f.punti ? `, ${ORDINALE[f.set - 1]} a ${f.ultimo}` : "");
+  }
+  const setChiuso = (f, [a, b], i) => Math.max(a, b) >= (i === f.set - 1 ? f.ultimo : f.punti) && Math.abs(a - b) >= 2;
+  const finitaCon = (f, [a, b]) => f.tipo === "fissi" ? a + b >= f.set : Math.max(a, b) >= Math.ceil(f.set / 2);
+
+  function parseRisultato(r, f = FORMULA_BASE, conclusa = false) {
     r = (r || "").trim();
     if (!r) return null;
     let dichiarato = null, testo = r;
     const md = r.match(/^(\d)\s*-\s*(\d)\s*(?:\((.*)\))?\s*$/);
     if (md) { dichiarato = [+md[1], +md[2]]; testo = md[3] || ""; }
     const parziali = (testo.match(/\d+\s*-\s*\d+/g) || []).map(p => p.split("-").map(n => +n.trim()));
-    // un set è chiuso a 25 (15 il quinto) con 2 punti di scarto; altrimenti è ancora in corso
-    const chiuso = ([a, b], i) => Math.max(a, b) >= (i === 4 ? 15 : 25) && Math.abs(a - b) >= 2;
+    // un set è chiuso al punteggio previsto dalla formula con 2 punti di scarto; altrimenti è ancora in corso
+    // (partita segnata come conclusa: tutti i set giocati valgono come chiusi)
+    const chiuso = (s, i) => conclusa ? s[0] !== s[1] : setChiuso(f, s, i);
     const calc = [0, 0];
     parziali.forEach((s, i) => { if (chiuso(s, i)) calc[s[0] > s[1] ? 0 : 1]++; });
-    parziali.forEach((s, i) => { s.live = !chiuso(s, i); });
+    parziali.forEach((s, i) => { s.live = !conclusa && !chiuso(s, i); });
     if (!dichiarato && !parziali.length) return null;
     const score = dichiarato || calc;
-    const finita = score[0] === 3 || score[1] === 3;
+    const finita = conclusa || finitaCon(f, score);
     const nonTorna = dichiarato && parziali.length && (dichiarato[0] !== calc[0] || dichiarato[1] !== calc[1]);
     return { score, parziali, nonTorna, calc, finita };
   }
@@ -807,6 +858,7 @@
       </article>`;
   }
 
+  const minutiDi = o => { const m = String(o || "").match(/(\d{1,2})[.:](\d{2})/); return m ? +m[1] * 60 + +m[2] : 9999; };
   const partite = (Array.isArray(datiJSON.partite) ? datiJSON.partite : [])
     .map(p => {
       const d = parseData(String(p.data || ""));
@@ -815,25 +867,31 @@
       const parz = Array.isArray(p.punteggiSet) ? p.punteggiSet.filter(Boolean) : [];
       // con i set a 0-0 ma parziali presenti (partita appena iniziata) il punteggio si calcola dai parziali
       const risultato = (sc || so) ? `${sc}-${so}${parz.length ? " (" + parz.join(", ") + ")" : ""}` : parz.join(", ");
+      const camp = campDi(p.competizione || "FIPAV"), extra = !ufficiale(camp);
+      const formula = extra ? formulaDi(p) : FORMULA_BASE, conclusa = extra && !!p.conclusa;
       return {
-        id: Number(p.id), d, ora: String(p.ora || ""), gara: String(p.gara || ""),
-        camp: norm(String(p.competizione || "FIPAV")) === "PGS" ? "PGS" : "FIPAV",
+        id: Number(p.id), d, ora: String(p.ora || ""), gara: String(p.gara || ""), camp,
+        torneo: camp === "TORNEO" ? String(p.torneo || "").trim() : "", fase: String(p.fase || "").trim(), formula, conclusa,
         casa: String(p.squadraCasa || ""), ospite: String(p.squadraOspite || ""),
-        ris: parseRisultato(risultato), campo: String(p.campo || "")
+        ris: (risultato || conclusa) ? parseRisultato(risultato || "0-0", formula, conclusa) : null, campo: String(p.campo || "")
       };
-    }).filter(Boolean).sort((a, b) => a.d - b.d);
+    }).filter(Boolean).sort((a, b) => a.d - b.d || minutiDi(a.ora) - minutiDi(b.ora) || a.id - b.id);
+  // tornei: piazzamento finale LVT (facoltativo), inserito dall'admin
+  const TORNEI = Array.isArray(datiJSON.tornei) ? datiJSON.tornei.filter(t => t && t.nome) : [];
+  const piazzamentoDi = nome => { const t = TORNEI.find(x => norm(String(x.nome)) === norm(nome || "")); return t && t.piazzamento ? String(t.piazzamento) : ""; };
 
   const eNoi = nome => MIA_SOCIETA.test(nome || "");
   const me = norm(MIA_SQUADRA || "");
   const isMe = t => me && norm(t) === me;
-  const inCasa = p => isMe(p.casa);
+  // casa/trasferta: per i campionati conta l'ordine delle squadre; per amichevoli e tornei la palestra (a Lissone = casa)
+  const inCasa = p => ufficiale(p.camp) || !p.campo ? isMe(p.casa) : /lissone/i.test(p.campo);
 
   function esito(p) {
     if (!p.ris) return "";
     if (!p.ris.finita) return "live";
     if (!me) return "";
     const [a, b] = p.ris.score;
-    if (a === b) return "";
+    if (a === b) return isMe(p.casa) || isMe(p.ospite) ? "pari" : "";
     const vinceCasa = a > b;
     if (isMe(p.casa)) return vinceCasa ? "win" : "lose";
     if (isMe(p.ospite)) return vinceCasa ? "lose" : "win";
@@ -841,13 +899,13 @@
   }
 
   function card(p, isNext, opt = {}) {
-    const nomeSq = n => opt.squadreCliccabili && !(opt.soloAvversari && (isMe(n) || eNoi(n)))
+    const nomeSq = n => opt.squadreCliccabili && ufficiale(p.camp) && !(opt.soloAvversari && (isMe(n) || eNoi(n)))
       ? `<button class="sq-link" data-camp="${p.camp}" data-sq="${esc(n)}" data-gara="${esc(p.gara)}">${esc(n)}</button>` : esc(n);
     const evid = n => isMe(n) || opt.evidenzia === norm(n) || (opt.squadreCliccabili && !opt.soloAvversari && eNoi(n));
     const cls = p.camp.toLowerCase();
     const dataTxt = `${GIORNI[p.d.getDay()]} ${String(p.d.getDate()).padStart(2, "0")}/${String(p.d.getMonth() + 1).padStart(2, "0")}/${String(p.d.getFullYear()).slice(2)}`;
     const e = esito(p);
-    const where = me ? (isMe(p.casa) ? "🏠 Casa" : isMe(p.ospite) ? "🚌 Trasferta" : "") : "";
+    const where = me && (isMe(p.casa) || isMe(p.ospite)) ? (inCasa(p) ? "🏠 Casa" : "🚌 Trasferta") : "";
     let centro, sets = "", warn = "";
     if (p.ris) {
       const [a, b] = p.ris.score;
@@ -866,14 +924,15 @@
     return `
       <article class="match ${cls} ${isNext ? "next" : ""}" data-pid="${p.id}">
         <div class="meta">
-          <span class="badge ${cls}">${p.camp}</span>
+          <span class="badge ${cls}">${ETICHETTA[p.camp]}</span>
           ${isNext ? '<span class="badge next">PROSSIMA</span>' : ""}
-          ${e ? `<span class="badge ${e}">${({ win: "VITTORIA", lose: "SCONFITTA", live: "IN CORSO" })[e]}</span>` : ""}
-          <span>${dataTxt}${p.ris ? " · " + esc(p.ora) : ""} · Gara ${esc(p.gara)}</span>
+          ${e ? `<span class="badge ${e}">${({ win: "VITTORIA", lose: "SCONFITTA", live: "IN CORSO", pari: "PAREGGIO" })[e]}</span>` : ""}
+          <span>${dataTxt}${p.ris ? " · " + esc(p.ora) : ""}${p.gara ? ` · Gara ${esc(p.gara)}` : ""}</span>
           <span class="where">${where}</span>
-          ${!p.ris && (isMe(p.casa) || isMe(p.ospite)) ? `<button class="locandina-btn" data-camp="${p.camp}" data-gara="${esc(p.gara)}" data-k="${key(p.d)}"
+          ${!p.ris && (isMe(p.casa) || isMe(p.ospite)) ? `<button class="locandina-btn" data-pid="${p.id}"
               title="Locandina da condividere" aria-label="Crea la locandina della partita">📤</button>` : ""}
         </div>
+        ${sottoTitolo(p) ? `<div class="sotto-tit">${esc(sottoTitolo(p))}</div>` : ""}
         <div class="row">
           <div class="team home ${evid(p.casa) ? "me" : ""}">${nomeSq(p.casa)}</div>
           ${centro}
@@ -889,11 +948,17 @@
       </article>`;
   }
 
+  // riga sotto la testata della card: torneo, fase, formula di gioco, piazzamento
+  function sottoTitolo(p) {
+    const piazz = p.camp === "TORNEO" ? piazzamentoDi(p.torneo) : "";
+    return [p.camp === "TORNEO" ? `🏆 ${p.torneo || "Torneo"}` : "", p.fase, !ufficiale(p.camp) ? testoFormula(p.formula) : "",
+      piazz ? `LVT: ${piazz}` : ""].filter(Boolean).join(" · ");
+  }
   // risultato LVT registrato da noi ma non ancora pubblicato dal sito ufficiale
   const TESTO_PROV = camp => `Risultato provvisorio, in attesa di conferma dal sito ufficiale ${camp}`;
   const provvisorio = p => !!(p.provvisorio || (p.ris && p.ris.finita && p.suUfficiale && !p.ufficialeFinale));
   const stato = { filtro: "TUTTE", vista: "agenda", squadra: null };   // squadra = { camp, nome } in "Altre partite"
-  const passa = p => stato.filtro === "TUTTE" || p.camp === stato.filtro;
+  const passa = p => stato.filtro === "TUTTE" || (stato.filtro === "EXTRA" ? !ufficiale(p.camp) : p.camp === stato.filtro);
 
   function renderSummary(lista) {
     const giocate = lista.filter(p => p.ris && p.ris.finita);
@@ -949,11 +1014,15 @@
     const allenPerGiorno = {};
     espandiAllenamenti(allenCfg, new Date(primo.getFullYear(), primo.getMonth(), 1), new Date(ultimo.getFullYear(), ultimo.getMonth() + 1, 0))
       .filter(a => !a.annullato).forEach(a => (allenPerGiorno[key(a.d)] = allenPerGiorno[key(a.d)] || []).push(a));
+    const ci = c => partite.some(p => p.camp === c);
     let html = `<div class="legend">
         <span><i style="background:var(--pgs)"></i>PGS</span>
         <span><i style="background:var(--fipav)"></i>FIPAV</span>
+        ${ci("AMICHEVOLE") ? '<span><i style="background:var(--amich)"></i>Amichevole</span>' : ""}
+        ${ci("TORNEO") ? '<span><i style="background:var(--torneo)"></i>Torneo</span>' : ""}
         <span><i class="dot" style="background:var(--win)"></i>Vinta</span>
         <span><i class="dot" style="background:var(--lose)"></i>Persa</span>
+        ${partite.some(p => esito(p) === "pari") ? '<span><i class="dot" style="background:#8d95a3"></i>Pari</span>' : ""}
         <span><i class="allen-leg"></i>Allenamento</span>
       </div>`;
 
@@ -986,11 +1055,11 @@
         cls.push("has", p.camp.toLowerCase());
         if (!ps.some(passa)) cls.push("dim");
         const e = esito(p);
-        const info = p.ris ? `${p.ris.score[0]}-${p.ris.score[1]}` : esc(p.ora);
+        const info = ps.length > 1 ? `${ps.length} gare` : p.ris ? `${p.ris.score[0]}-${p.ris.score[1]}` : esc(p.ora);
         const ha = me ? (inCasa(p) ? "casa" : "trasf.") : "";
         celle += `<button class="${cls.join(" ")}" data-k="${k}" ${k === oggi ? 'id="oggi"' : ""}
-                    aria-label="${g} ${MESI[mo]}: ${esc(p.casa)} - ${esc(p.ospite)}">
-                    ${g}${e ? `<span class="esito ${e}"></span>` : ""}${al.length ? '<span class="allen-mark" title="Anche allenamento"></span>' : ""}
+                    aria-label="${g} ${MESI[mo]}: ${ps.length > 1 ? `${ps.length} partite` : `${esc(p.casa)} - ${esc(p.ospite)}`}">
+                    ${g}${e && ps.length === 1 ? `<span class="esito ${e}"></span>` : ""}${al.length ? '<span class="allen-mark" title="Anche allenamento"></span>' : ""}
                     <span class="info">${info}</span>${ha ? `<span class="ha">${ha}</span>` : ""}
                   </button>`;
       }
@@ -1018,7 +1087,7 @@
     return t.length > 8 ? t.slice(0, 6) + "." : t;
   }
   function paese(p) {
-    if (inCasa(p)) return "VICO";
+    if (inCasa(p) && (ufficiale(p.camp) || /vico/i.test(p.campo))) return "VICO";
     const m = p.campo.match(/\b\d{5}\s+(.+)$/);
     if (m) return abbrevia(m[1]);
     const avv = isMe(p.casa) ? p.ospite : p.casa;
@@ -1034,7 +1103,7 @@
       const m = `${p.d.getFullYear()}-${p.d.getMonth()}`;
       if (m !== mesePrec) { ci++; mesePrec = m; }
       const c = PENNE[ci % PENNE.length];
-      const camp = visti[p.camp] ? p.camp[0] : `<span class="pieno">${p.camp}</span>`; visti[p.camp] = true;
+      const camp = visti[p.camp] ? p.camp[0] : `<span class="pieno">${SIGLA[p.camp]}</span>`; visti[p.camp] = true;
       const e = esito(p);
       const punti = p.ris ? `<span class="${({ win: "w", lose: "l", live: "in-corso" })[e] || ""}">${p.ris.score[0]}-${p.ris.score[1]}</span>` : "";
       return `<tr class="riga ${p === prossima ? "prossima" : ""}" data-k="${key(p.d)}" style="--c:${c}">
@@ -1212,8 +1281,46 @@
     righe.sort((x, y) => y.punti - x.punti || y.vinte - x.vinte || q(y) - q(x));
     return { ...dati, righe, provvisorie: date };
   }
+  // riepilogo di amichevoli e tornei (non hanno una classifica ufficiale)
+  function riepilogoExtra() {
+    const extra = partite.filter(p => !ufficiale(p.camp));
+    if (!extra.length) return `<h2>Amichevoli e tornei</h2><div class="empty">Nessuna amichevole o torneo in calendario.</div>`;
+    const bilancio = lista => {
+      const g = lista.filter(p => p.ris && p.ris.finita), conta2 = x => g.filter(p => esito(p) === x).length;
+      return { g: g.length, v: conta2("win"), p: conta2("lose"), n: conta2("pari"), tot: lista.length };
+    };
+    const gruppi = [];
+    extra.forEach(p => {
+      const k = p.camp === "TORNEO" ? "T|" + norm(p.torneo || "Torneo") : "A";
+      let gr = gruppi.find(x => x.k === k);
+      if (!gr) gruppi.push(gr = { k, nome: p.camp === "TORNEO" ? (p.torneo || "Torneo") : "Amichevoli", torneo: p.camp === "TORNEO", lista: [] });
+      gr.lista.push(p);
+    });
+    const righe = gruppi.map(gr => {
+      const b = bilancio(gr.lista), d0 = gr.lista[0].d, d1 = gr.lista[gr.lista.length - 1].d;
+      const quando = key(d0) === key(d1) ? dataBreve(d0) : `${dataBreve(d0)}–${dataBreve(d1)}`;
+      const piazz = gr.torneo ? piazzamentoDi(gr.nome) : "";
+      return `<tr><td class="sq">${gr.torneo ? "🏆 " : ""}${esc(gr.nome)}<small>${quando} · ${b.tot} ${b.tot === 1 ? "partita" : "partite"}${piazz ? ` · LVT: ${esc(piazz)}` : ""}</small></td>
+          <td>${b.g}</td><td>${b.v}</td><td>${b.p}</td>${gruppi.some(x => bilancio(x.lista).n) ? `<td>${b.n}</td>` : ""}</tr>`;
+    }).join("");
+    const conPari = gruppi.some(x => bilancio(x.lista).n);
+    return `<h2>Amichevoli e tornei</h2>
+      <div class="tab-classifica torneo">
+        <table class="classifica">
+          <thead><tr><th class="sq">Torneo / amichevoli</th><th>G</th><th>V</th><th>P</th>${conPari ? "<th>N</th>" : ""}</tr></thead>
+          <tbody>${righe}</tbody>
+        </table>
+      </div>
+      <p class="fonte torneo">ℹ️ Le partite amichevoli e i tornei non concorrono alle classifiche ufficiali PGS e FIPAV.
+        G giocate · V vinte · P perse${conPari ? " · N pareggi" : ""}.</p>`;
+  }
   function renderClassifica() {
     const box = document.getElementById("vista-classifica");
+    if (stato.filtro === "EXTRA") {
+      box.innerHTML = riepilogoExtra();
+      if (document.body.classList.contains("retro")) box.querySelectorAll("table, h2").forEach(x => x.classList.add("matita"));
+      return;
+    }
     const scelte = CLASSIFICHE.filter(c => stato.filtro === "TUTTE" || c.camp === stato.filtro);
     box.innerHTML = '<div class="empty">Caricamento classifica…</div>';
     Promise.all([Promise.all(scelte.map(caricaClassifica)), caricaPartiteUfficiali().catch(() => null)]).then(([tutti, uff]) => {
@@ -1582,20 +1689,22 @@
         }
         delete sq.gara;
       }
+      const nostreExtra = sq ? [] : partite.filter(p => !ufficiale(p.camp) && passa(p));   // amichevoli e tornei LVT
       const scelte = tutte.filter(p => passa(p) && (!sq ||
-        p.camp === sq.camp && (norm(p.casa) === norm(sq.nome) || norm(p.ospite) === norm(sq.nome))));   // tutte, o solo quella squadra
+        p.camp === sq.camp && (norm(p.casa) === norm(sq.nome) || norm(p.ospite) === norm(sq.nome)))).concat(nostreExtra);   // tutte, o solo quella squadra
       const giocate = scelte.filter(p => p.ris).sort((a, b) => b.d - a.d);
       const future = scelte.filter(p => !p.ris).sort((a, b) => a.d - b.d);
       const futureVisibili = sq || mostraTutteProssime ? future : future.slice(0, PROSSIME_VISIBILI);
       const opt = { senzaNaviga: true, squadreCliccabili: true, evidenzia: sq ? norm(sq.nome) : null };
-      const mancano = [stato.filtro !== "PGS" && !fipav && "FIPAV", stato.filtro !== "FIPAV" && !pgs && "PGS"].filter(Boolean);
+      const mancano = stato.filtro === "EXTRA" ? [] : [stato.filtro !== "PGS" && !fipav && "FIPAV", stato.filtro !== "FIPAV" && !pgs && "PGS"].filter(Boolean);
       const girone = c => c === "FIPAV" ? "Girone J" : "Girone 8";
       const kR = sq ? "sqRisultati" : "tutteRisultati", kP = sq ? "sqProssime" : "tutteProssime";
       box.innerHTML = `<h2>${sq ? esc(sq.nome) : "Tutte le partite"}</h2>
         ${sq ? `<div class="filtro-squadra ${sq.camp.toLowerCase()}">
             <span>Partite di <b>${esc(sq.nome)}</b> · ${sq.camp} ${girone(sq.camp)}</span>
             <button id="togli-squadra">✕ Tutte</button></div>`
-          : `<p class="fonte">ℹ️ Partite dei gironi LVT secondo i siti ufficiali <b>FIPAV</b> e <b>PGS</b>, aggiornate più volte al giorno.
+          : stato.filtro === "EXTRA" ? `<p class="fonte torneo">ℹ️ Partite amichevoli e tornei di LVT.</p>`
+          : `<p class="fonte">ℹ️ Partite dei gironi LVT secondo i siti ufficiali <b>FIPAV</b> e <b>PGS</b>, aggiornate più volte al giorno${nostreExtra.length ? ", e partite amichevoli e tornei di LVT" : ""}.
               Selezionando una squadra si visualizzano solo le sue partite.</p>`}
         ${mancano.length ? `<div class="empty">Partite ${mancano.join(" e ")} non disponibili in questo momento.</div>` : ""}
         ${sq ? `${testataSezione("sqStatistiche", "Statistiche", null, STAT_SQUADRA_NUOVE)}
@@ -1866,11 +1975,14 @@
     testoAdattato(ctx, "LVT LISSONE VOLLEY TEAM", W / 2, 350, 980, 1, 52, 800, "#fff");
     testoAdattato(ctx, "UNDER 15 FEMMINILE · STAGIONE 2026/27", W / 2, 405, 980, 1, 28, 600, "rgba(255,255,255,.85)");
     // campionato
-    const pgs = p.camp === "PGS", etich = pgs ? "CAMPIONATO PGS · GIRONE 8" : "CAMPIONATO FIPAV · GIRONE J";
+    const etich = (p.camp === "AMICHEVOLE" ? `PARTITA AMICHEVOLE${p.fase ? " · " + p.fase : ""}`
+      : p.camp === "TORNEO" ? `TORNEO${p.torneo ? " · " + p.torneo : ""}${p.fase ? " · " + p.fase : ""}`
+      : `CAMPIONATO ${p.camp} · ${p.fase || GIRONE_DI[p.camp]}`).toUpperCase();
+    const [sfondoEt, testoEt] = ({ PGS: ["#f5c400", "#3d3000"], AMICHEVOLE: ["#12a37a", "#ffffff"], TORNEO: ["#7b3fc4", "#ffffff"] })[p.camp] || ["#ffffff", "#1e4aa8"];
     ctx.font = "800 30px system-ui, -apple-system, sans-serif";
-    const bw = ctx.measureText(etich).width + 64;
-    ctx.fillStyle = pgs ? "#f5c400" : "#ffffff"; rett(ctx, (W - bw) / 2, 448, bw, 62, 31); ctx.fill();
-    testoAdattato(ctx, etich, W / 2, 480, bw, 1, 30, 800, pgs ? "#3d3000" : "#1e4aa8");
+    const bw = Math.min(W - 80, ctx.measureText(etich).width + 64);
+    ctx.fillStyle = sfondoEt; rett(ctx, (W - bw) / 2, 448, bw, 62, 31); ctx.fill();
+    testoAdattato(ctx, etich, W / 2, 480, bw - 40, 1, 30, 800, testoEt);
     // squadre
     ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
     rett(ctx, 70, 545, W - 140, 490, 36); ctx.fill(); ctx.shadowColor = "transparent";
@@ -1879,7 +1991,7 @@
     ctx.fillStyle = "#ff6b1a"; ctx.beginPath(); ctx.arc(W / 2, 770, 46, 0, Math.PI * 2); ctx.fill();
     testoAdattato(ctx, "VS", W / 2, 772, 100, 1, 36, 900, "#fff");
     testoAdattato(ctx, p.ospite.toUpperCase(), W / 2, 890, 820, 2, 56, 900, coloreSq(p.ospite));
-    testoAdattato(ctx, isMe(p.casa) ? "🏠  IN CASA" : "🚌  IN TRASFERTA", W / 2, 997, 820, 1, 28, 700, "#6b7489");
+    testoAdattato(ctx, inCasa(p) ? "🏠  IN CASA" : "🚌  IN TRASFERTA", W / 2, 997, 820, 1, 28, 700, "#6b7489");
     // data e ora
     const giorno = `${GIORNI_LUNGHI[p.d.getDay()]} ${p.d.getDate()} ${MESI[p.d.getMonth()]}`.toUpperCase();
     testoAdattato(ctx, giorno, W / 2, 1105, 980, 1, 64, 900, "#fff");
@@ -1925,7 +2037,7 @@
   document.addEventListener("click", e => {
     const b = e.target.closest(".locandina-btn"); if (!b) return;
     e.stopPropagation();
-    const p = partite.find(x => x.camp === b.dataset.camp && String(x.gara) === b.dataset.gara && key(x.d) === b.dataset.k);
+    const p = partite.find(x => String(x.id) === b.dataset.pid);
     if (p) apriLocandina(p);
   }, true);
 
@@ -2159,10 +2271,11 @@
   const oggiK = key(new Date());
   const partiteOggi = () => partite.filter(p => key(p.d) === oggiK && !(p.ris && p.ris.finita && !p.live));
   let direttaTimer = null, direttaUltima = [];
-  function risDaSet(set) {
-    const chiuso = ([a, b], i) => Math.max(a, b) >= (i === 4 ? 15 : 25) && Math.abs(a - b) >= 2;
+  function risDaSet(set, p, finita) {
+    const f = p ? p.formula : FORMULA_BASE, conclusa = !!(finita && p && !ufficiale(p.camp));
+    const chiuso = (x, i) => conclusa ? x[0] !== x[1] : setChiuso(f, x, i);
     const sc = [0, 0]; set.forEach((x, i) => { if (chiuso(x, i)) sc[x[0] > x[1] ? 0 : 1]++; });
-    return parseRisultato(`${sc[0]}-${sc[1]}${set.length ? ` (${set.map(x => x.join("-")).join(", ")})` : ""}`);
+    return parseRisultato(`${sc[0]}-${sc[1]}${set.length ? ` (${set.map(x => x.join("-")).join(", ")})` : ""}`, f, conclusa);
   }
   function mostraDiretta(dirette) {
     const box = document.getElementById("diretta-box");
@@ -2170,7 +2283,7 @@
     const html = dirette.map(dr => {
       const p = partite.find(x => x.id === dr.id);
       if (!p || p.ufficialeFinale) return "";          // il sito ufficiale ha pubblicato: la diretta non serve più
-      const ris = risDaSet(dr.set || []);
+      const ris = risDaSet(dr.set || [], p, dr.finita);
       if (!ris) return "";
       if (!p.ris || p.live || !p.ris.finita) { p.ris = ris; p.live = true; cambiate = true; }
       const min = Math.max(0, Math.round((Date.now() - dr.ts) / 60000));
@@ -2181,15 +2294,15 @@
       const chiusi = (dr.set || []).filter((x, i) => !(setOra && i === dr.set.length - 1));
       const noiC = eNoi(p.casa) || isMe(p.casa), noiO = eNoi(p.ospite) || isMe(p.ospite);
       return `<button class="diretta ${finita ? "finale" : ""}" data-id="${p.id}">
-          <span class="tit"><span class="pallino"></span>${finita ? "RISULTATO FINALE" : "IN DIRETTA"} · ${p.camp}<span class="agg">aggiornato ${quando}</span></span>
+          <span class="tit"><span class="pallino"></span>${finita ? "RISULTATO FINALE" : "IN DIRETTA"} · ${ETICHETTA[p.camp]}<span class="agg">aggiornato ${quando}</span></span>
           <span class="sq">
             <span class="nome ${noiC ? "noi" : ""}">${esc(p.casa)}</span>
-            <span class="r">${ris.score[0]}<i>–</i>${ris.score[1]}${finita ? `<sup class="prov">*</sup>` : ""}</span>
+            <span class="r">${ris.score[0]}<i>–</i>${ris.score[1]}${finita && ufficiale(p.camp) ? `<sup class="prov">*</sup>` : ""}</span>
             <span class="nome ${noiO ? "noi" : ""}">${esc(p.ospite)}</span>
           </span>
           ${setOra ? `<span class="ora-set"><small>${dr.set.length}° set</small><b>${setOra[0]}</b><i>–</i><b>${setOra[1]}</b></span>` : ""}
           ${chiusi.length ? `<span class="parz">${chiusi.map(x => `<span>${x[0]}-${x[1]}</span>`).join("")}</span>` : ""}
-          ${finita ? `<span class="det">* ${esc(TESTO_PROV(p.camp))}</span>` : ""}
+          ${finita && ufficiale(p.camp) ? `<span class="det">* ${esc(TESTO_PROV(p.camp))}</span>` : ""}
         </button>`;
     }).join("");
     box.innerHTML = html;

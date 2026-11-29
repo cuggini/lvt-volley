@@ -29,6 +29,7 @@
   .partita { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line);
     border-left: 5px solid var(--fipav); border-radius: 12px; padding: 12px; margin-bottom: 8px; }
   .partita.pgs { border-left-color: var(--pgs); }
+  .partita.amichevole { border-left-color: #12a37a; } .partita.torneo { border-left-color: #7b3fc4; }
   .partita small { display: block; color: var(--muted); font-size: .78rem; margin-bottom: 3px; }
   .partita b { font-size: .95rem; }
   h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
@@ -55,6 +56,7 @@
   .riga-btn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .indietro { display: inline-block; background: none; border: 0; color: var(--blu); font-weight: 700; padding: 0; margin-bottom: 8px; text-decoration: none; font-size: .95rem; }
   .indietro[hidden] { display: none; }
+  .btn[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -105,8 +107,20 @@
   let password = "", partite = [], corrente = null, set = [[0, 0]], timer = null, inAttesa = false;
   try { password = sessionStorage.getItem("lvt-live-pw") || ""; } catch (e) {}
 
-  const chiuso = ([a, b], i) => Math.max(a, b) >= (i === 4 ? 15 : 25) && Math.abs(a - b) >= 2;
+  // formula: campionati al meglio dei 5 set (a 25, quinto a 15); amichevoli e tornei come impostato nell'admin
+  const UFFICIALI = ["PGS", "FIPAV"];
+  const compDi = c => { const n = String(c || "").trim().toUpperCase(); return n === "PGS" ? "PGS" : /^AMICHEVOL/.test(n) ? "AMICHEVOLE" : /^TORNE/.test(n) ? "TORNEO" : "FIPAV"; };
+  const nomeComp = p => { const c = compDi(p.competizione); return c === "AMICHEVOLE" ? "Amichevole" : c === "TORNEO" ? `Torneo${p.torneo ? " " + p.torneo : ""}` : c; };
+  const extra = p => !!p && !UFFICIALI.includes(compDi(p.competizione));
+  function formulaDi(p) {
+    const x = extra(p) && p.formula && typeof p.formula === "object" ? p.formula : {};
+    const punti = Number(x.punti) || 25;
+    return { tipo: x.tipo === "fissi" ? "fissi" : "meglio", set: Math.max(1, Math.min(5, Number(x.set) || 5)), punti, ultimo: Number(x.ultimo) || (x.punti ? punti : 15) };
+  }
+  const f = () => formulaDi(corrente);
+  const chiuso = ([a, b], i) => { const x = f(); return Math.max(a, b) >= (i === x.set - 1 ? x.ultimo : x.punti) && Math.abs(a - b) >= 2; };
   const setVinti = () => { const v = [0, 0]; set.forEach((s, i) => { if (chiuso(s, i)) v[s[0] > s[1] ? 0 : 1]++; }); return v; };
+  const finitaF = v => { const x = f(); return x.tipo === "fissi" ? v[0] + v[1] >= x.set : Math.max(v[0], v[1]) >= Math.ceil(x.set / 2); };
   function parseData(s) {
     const m = String(s || "").trim().match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/) ;
     const iso = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -145,8 +159,8 @@
     const senzaRis = p => !(Number(p.setCasa) || Number(p.setOspite));
     const diOggi = partite.filter(p => daOggi(p) === 0);
     const vicine = partite.filter(p => daOggi(p) !== 0 && daOggi(p) >= -2 && daOggi(p) <= 7 && senzaRis(p));
-    const bottone = p => `<button class="partita ${String(p.competizione).toUpperCase() === "PGS" ? "pgs" : ""}" data-id="${p.id}">
-        <small>${giornoTxt(p.d)} · ore ${esc(p.ora)} · ${esc(p.competizione || "")} · Gara ${esc(p.gara)}</small>
+    const bottone = p => `<button class="partita ${compDi(p.competizione).toLowerCase()}" data-id="${p.id}">
+        <small>${giornoTxt(p.d)} · ore ${esc(p.ora)} · ${esc(nomeComp(p))}${p.fase ? ` · ${esc(p.fase)}` : ""}${p.gara ? ` · Gara ${esc(p.gara)}` : ""}</small>
         <b>${esc(p.squadraCasa)}</b> – <b>${esc(p.squadraOspite)}</b></button>`;
     $("scelta").innerHTML = `<h2>Partite di oggi</h2>${diOggi.length ? diOggi.map(bottone).join("") : '<p class="sub">Nessuna partita LVT in calendario oggi.</p>'}
       ${vicine.length ? `<h2>Altre partite in programma</h2>${vicine.map(bottone).join("")}` : ""}`;
@@ -167,7 +181,7 @@
       if (d && d.set && d.set.length) set = d.set;
     } catch (e) {}
     $("scelta").hidden = true; $("partita").hidden = false;
-    $("info").textContent = `${giornoTxt(p.d)} · ${p.competizione || ""} · Gara ${p.gara}`;
+    $("info").textContent = `${giornoTxt(p.d)} · ${nomeComp(p)}${p.fase ? ` · ${p.fase}` : ""}${p.gara ? ` · Gara ${p.gara}` : ""}`;
     $("msg-fine").textContent = "";
     disegna();
     invia(true);
@@ -182,15 +196,17 @@
         <button class="piu" data-k="${k}" aria-label="Punto a ${esc(nome)}">+1</button>
         <button class="meno" data-k="${k}" aria-label="Togli un punto a ${esc(nome)}">−1</button></div>`;
     $("tab").innerHTML = lato(p.squadraCasa, 0) + lato(p.squadraOspite, 1);
-    $("numset").textContent = v[0] === 3 || v[1] === 3 ? "PARTITA FINITA" : `${i + 1}° SET${i === 4 ? " (tie-break a 15)" : ""}`;
+    const x = f(), finita = finitaF(v), libera = extra(p);   // amichevoli e tornei: chiusura possibile in qualsiasi momento
+    const ultimo = i === x.set - 1 && x.ultimo !== x.punti ? ` (a ${x.ultimo})` : "";
+    $("numset").textContent = finita ? "PARTITA FINITA" : `${i + 1}° SET${ultimo}`;
     $("setlist").innerHTML = set.map((s, j) => `<span class="${j === i ? "ora" : ""}">${s[0]}-${s[1]}</span>`).join("");
-    const finita = v[0] === 3 || v[1] === 3;
     $("chiudi-set").hidden = !(chiuso(cur, i) && !finita);
     $("chiudi-set").textContent = `✓ Set finito ${cur[0]}-${cur[1]}: inizia il ${i + 2}° set`;
-    $("nuovo-set").hidden = finita || set.length >= 5;
+    $("nuovo-set").hidden = finita || set.length >= x.set;
     $("riapri").hidden = set.length < 2;
-    $("fine").disabled = !finita;
-    $("fine").textContent = finita ? `Registra risultato finale ${v[0]}-${v[1]}` : "Registra risultato finale (disponibile a fine partita)";
+    const vl = libera ? risultatoLibero() : v, giocato = set.some(s => s[0] || s[1]);
+    $("fine").disabled = !(finita || (libera && giocato));
+    $("fine").textContent = finita || (libera && giocato) ? `Registra risultato finale ${vl[0]}-${vl[1]}` : "Registra risultato finale (disponibile a fine partita)";
     try { localStorage.setItem(`lvt-live-${p.id}`, JSON.stringify(set)); } catch (e) {}
   }
   $("tab").addEventListener("click", e => {
@@ -229,8 +245,10 @@
     }, subito ? 0 : 700);
   }
 
+  // amichevoli e tornei: a fine partita valgono tutti i set giocati (vince il set chi ha più punti)
+  const risultatoLibero = () => { const v = [0, 0]; set.forEach(s => { if (s[0] !== s[1]) v[s[0] > s[1] ? 0 : 1]++; }); return v; };
   $("fine").onclick = async () => {
-    const v = setVinti();
+    const v = extra(corrente) ? risultatoLibero() : setVinti();
     if (!confirm(`Registrare il risultato finale ${corrente.squadraCasa} ${v[0]}-${v[1]} ${corrente.squadraOspite}?`)) return;
     $("fine").disabled = true; $("msg-fine").className = "msg"; $("msg-fine").textContent = "Registrazione in corso…";
     try {
