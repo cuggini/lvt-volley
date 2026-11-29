@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-28T20:39:14.998Z",
+  "aggiornato": "2026-11-29T18:22:26.572Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "partite": [
@@ -311,10 +311,15 @@
       "ora": "11.00",
       "casa": "COOP LA VIGNETTA VOLLEY CORMANO",
       "ospite": "POLISPORTIVA ARDOR BOLLATE A.S.D.",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
-      "provvisorio": false,
+      "setCasa": 3,
+      "setOspite": 1,
+      "parziali": [
+        "25-21",
+        "25-16",
+        "25-27",
+        "25-10"
+      ],
+      "provvisorio": true,
       "campo": "PALAZZETTO BRUSUGLIO, CORMANO - BRUSUGLIO - VIA BIZZOZZERO 14"
     },
     {
