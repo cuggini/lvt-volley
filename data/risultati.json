@@ -239,9 +239,13 @@
       "competizione": "PGS",
       "squadraCasa": "LVT LISSONE VOLLEY TEAM",
       "squadraOspite": "PAL. CONCOREZZO SSD",
-      "setCasa": 0,
+      "setCasa": 3,
       "setOspite": 0,
-      "punteggiSet": [],
+      "punteggiSet": [
+        "25-23",
+        "25-18",
+        "25-9"
+      ],
       "campo": "Scuola Media, Via G. B. Vico 4, 20851 Lissone"
     },
     {
