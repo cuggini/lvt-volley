@@ -135,8 +135,12 @@
       "squadraCasa": "ASD POLISPORTIVA DI NOVA",
       "squadraOspite": "LVT LISSONE VOLLEY TEAM",
       "setCasa": 0,
-      "setOspite": 0,
-      "punteggiSet": [],
+      "setOspite": 3,
+      "punteggiSet": [
+        "19-25",
+        "18-25",
+        "23-25"
+      ],
       "campo": "Palestra Scuola Elementare, Via Venezia, 20834 Nova Milanese"
     },
     {
