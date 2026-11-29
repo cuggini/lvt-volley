@@ -186,9 +186,14 @@
       "competizione": "FIPAV",
       "squadraCasa": "LVT LISSONE VOLLEY TEAM",
       "squadraOspite": "POLISPORTIVA ARDOR BOLLATE A.S.D.",
-      "setCasa": 0,
-      "setOspite": 0,
-      "punteggiSet": [],
+      "setCasa": 3,
+      "setOspite": 1,
+      "punteggiSet": [
+        "26-24",
+        "24-26",
+        "25-18",
+        "25-16"
+      ],
       "campo": "Scuola Media, Via G. B. Vico 4, 20851 Lissone"
     },
     {
