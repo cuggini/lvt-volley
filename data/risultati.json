@@ -334,26 +334,6 @@
       "setOspite": 0,
       "punteggiSet": [],
       "campo": "Scuola Media, Via G. B. Vico 4, 20851 Lissone"
-    },
-    {
-      "id": 23,
-      "data": "2026-12-25",
-      "ora": "",
-      "gara": "",
-      "competizione": "TORNEO",
-      "squadraCasa": "Lvt lissone volley team",
-      "squadraOspite": "Milan",
-      "setCasa": 0,
-      "setOspite": 0,
-      "punteggiSet": [],
-      "campo": "Via g.b. vico 4 lissone",
-      "torneo": "Tornei di prova",
-      "formula": {
-        "tipo": "meglio",
-        "set": 5,
-        "punti": 25,
-        "ultimo": 15
-      }
     }
   ],
   "allenamenti": {
