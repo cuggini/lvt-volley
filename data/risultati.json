@@ -420,11 +420,6 @@
         "data": "2027-01-04",
         "serie": "lun",
         "annullato": true
-      },
-      {
-        "data": "2027-01-06",
-        "serie": "mer",
-        "annullato": true
       }
     ]
   }
