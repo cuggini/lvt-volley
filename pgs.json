@@ -1,7 +1,7 @@
 {
-  "aggiornato": "2026-11-30T22:46:10.305Z",
+  "aggiornato": "2026-12-01T11:19:39.487Z",
   "classifica": {
-    "aggiornato": "2026-11-30T14:56:44.624Z",
+    "aggiornato": "2026-12-01T09:22:47.091Z",
     "girone": "Girone 8",
     "url": "https://volley.pgsmilano.org/classifiche",
     "righe": [
@@ -24,6 +24,15 @@
         "setPersi": 10
       },
       {
+        "squadra": "MOTTASTAMPI AGRATE",
+        "punti": 15,
+        "giocate": 8,
+        "vinte": 5,
+        "perse": 3,
+        "setVinti": 16,
+        "setPersi": 13
+      },
+      {
         "squadra": "NET VOLLEY CINISELLO BLU",
         "punti": 14,
         "giocate": 8,
@@ -33,22 +42,13 @@
         "setPersi": 13
       },
       {
-        "squadra": "MOTTASTAMPI AGRATE",
-        "punti": 12,
-        "giocate": 7,
-        "vinte": 4,
-        "perse": 3,
-        "setVinti": 13,
-        "setPersi": 12
-      },
-      {
         "squadra": "PGS DOMANI",
         "punti": 6,
-        "giocate": 7,
+        "giocate": 8,
         "vinte": 2,
-        "perse": 5,
-        "setVinti": 7,
-        "setPersi": 17
+        "perse": 6,
+        "setVinti": 8,
+        "setPersi": 20
       },
       {
         "squadra": "PAL. CONCOREZZO SSD",
@@ -427,9 +427,14 @@
       "ora": "18.30",
       "casa": "MOTTASTAMPI AGRATE",
       "ospite": "PGS DOMANI",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
+      "setCasa": 3,
+      "setOspite": 1,
+      "parziali": [
+        "25-22",
+        "18-25",
+        "25-13",
+        "25-15"
+      ],
       "campo": "PALESTRA SCUOLA ELEMENTARE, VIA BATTISTI, AGRATE BRIANZA"
     },
     {
