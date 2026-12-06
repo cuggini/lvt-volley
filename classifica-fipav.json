@@ -1,8 +1,20 @@
 {
-  "aggiornato": "2026-11-29T18:22:26.571Z",
+  "aggiornato": "2026-12-06T11:04:35.191Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "righe": [
+    {
+      "squadra": "NUOVA LAVANDERIA BAREGGIA SERVICE",
+      "societa": "LISSONE VOLLEY TEAM",
+      "punti": "18",
+      "giocate": "7",
+      "vinte": "6",
+      "perse": "1",
+      "setVinti": "20",
+      "setPersi": "8",
+      "puntiFatti": "647",
+      "puntiSubiti": "598"
+    },
     {
       "squadra": "CA GROUP NET VOLLEY",
       "societa": "NET VOLLEY CINISELLO A.S.D.",
@@ -16,28 +28,16 @@
       "puntiSubiti": "494"
     },
     {
-      "squadra": "NUOVA LAVANDERIA BAREGGIA SERVICE",
-      "societa": "LISSONE VOLLEY TEAM",
-      "punti": "15",
-      "giocate": "6",
-      "vinte": "5",
-      "perse": "1",
-      "setVinti": "17",
-      "setPersi": "8",
-      "puntiFatti": "572",
-      "puntiSubiti": "534"
-    },
-    {
       "squadra": "COOP LA VIGNETTA VOLLEY CORMANO",
       "societa": "ASD VOLLEY CORMANO",
       "punti": "14",
-      "giocate": "6",
+      "giocate": "7",
       "vinte": "5",
-      "perse": "1",
+      "perse": "2",
       "setVinti": "16",
-      "setPersi": "6",
-      "puntiFatti": "509",
-      "puntiSubiti": "417"
+      "setPersi": "9",
+      "puntiFatti": "573",
+      "puntiSubiti": "492"
     },
     {
       "squadra": "ASD POLISPORTIVA DI NOVA",
