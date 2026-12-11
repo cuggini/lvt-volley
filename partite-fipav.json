@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-06T11:04:35.192Z",
+  "aggiornato": "2026-12-11T01:45:20.544Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "partite": [
@@ -362,10 +362,15 @@
       "ora": "21.00",
       "casa": "ASD POLISPORTIVA DI NOVA",
       "ospite": "CA GROUP NET VOLLEY",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
-      "provvisorio": false,
+      "setCasa": 1,
+      "setOspite": 3,
+      "parziali": [
+        "20-25",
+        "25-17",
+        "17-25",
+        "15-25"
+      ],
+      "provvisorio": true,
       "campo": "IC GIOVANNI XXIII, NOVA MILANESE - VIA BIONDI 12"
     },
     {
