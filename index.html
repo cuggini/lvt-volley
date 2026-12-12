@@ -745,6 +745,9 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = s => s.trim().toUpperCase();
   const key = d => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  // pulsante Naviga: senza script apre Google Maps; con lo script propone la scelta dell'app (vedi NAVIGAZIONE)
+  const linkNaviga = dest => `<a class="naviga" target="_blank" rel="noopener" data-dest="${esc(dest)}"
+      href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}">Naviga</a>`;
 
   function parseData(s) {
     s = s.trim();
@@ -853,8 +856,7 @@
           <span>${GIORNI_LUNGHI[a.d.getDay()]} ${a.d.getDate()}/${String(a.d.getMonth() + 1).padStart(2, "0")}</span></div>
         <div class="allen-ora">🏐 ${orario(a)}</div>
         <div class="campo"><span>📍 ${esc(a.palestra)}</span>
-          <a class="naviga" target="_blank" rel="noopener"
-             href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a.palestra)}">Naviga</a></div>
+          ${linkNaviga(a.palestra)}</div>
       </article>`;
   }
 
@@ -942,8 +944,7 @@
         ${warn}
         ${p.campo ? `<div class="campo">
             <span>📍 ${esc(p.campo)}</span>
-            ${opt.senzaNaviga ? "" : `<a class="naviga" target="_blank" rel="noopener"
-               href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.campo)}">Naviga</a>`}
+            ${opt.senzaNaviga ? "" : linkNaviga(p.campo)}
           </div>` : ""}
       </article>`;
   }
@@ -2247,6 +2248,37 @@
         In alternativa, copiare l'indirizzo <span style="user-select:all;word-break:break-all">${https("")}</span> e aggiungerlo come calendario da URL.</p>
       <div class="azioni" style="grid-template-columns:1fr"><button id="news-ok">Chiudi</button></div>`);
     document.getElementById("news-ok").onclick = chiudiModal;
+  });
+
+  // ---------- NAVIGAZIONE: scelta dell'app di mappe ----------
+  // iPhone/iPad: Mappe di Apple, Google Maps, Waze. Android: Google Maps, Waze, altra app installata (geo:).
+  // Computer: Google Maps, Mappe di Apple, Waze. L'ultima app usata viene proposta per prima.
+  const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const ANDROID = /Android/i.test(navigator.userAgent);
+  const APP_MAPPE = {
+    apple: { nome: "Mappe di Apple", icona: "🍎", url: q => `https://maps.apple.com/?daddr=${q}&dirflg=d` },
+    google: { nome: "Google Maps", icona: "🗺️", url: q => `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=driving` },
+    waze: { nome: "Waze", icona: "🚗", url: q => `https://waze.com/ul?q=${q}&navigate=yes` },
+    altra: { nome: "Altra app di navigazione", icona: "📍", sotto: "Scelta tra le app installate sul telefono", url: q => `geo:0,0?q=${q}`, stessa: true }
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.naviga[data-dest]");
+    if (!a) return;
+    e.preventDefault();
+    const dest = a.dataset.dest, q = encodeURIComponent(dest);
+    let ultima = ""; try { ultima = localStorage.getItem("lvt-app-mappe") || ""; } catch (err) {}
+    let elenco = IOS ? ["apple", "google", "waze"] : ANDROID ? ["google", "waze", "altra"] : ["google", "apple", "waze"];
+    if (elenco.includes(ultima)) elenco = [ultima, ...elenco.filter(x => x !== ultima)];
+    apriModal(`<div class="eti">Navigazione</div><h3>📍 Come raggiungere la palestra</h3>
+      <div class="testo">${esc(dest)}</div>
+      ${elenco.map(k => { const m = APP_MAPPE[k]; return `<a class="cal-opz" data-app="${k}" href="${m.url(q)}"${m.stessa ? "" : ' target="_blank" rel="noopener"'}>
+        <b>${m.icona} ${m.nome}</b>${k === ultima ? "<small>Ultima app utilizzata</small>" : m.sotto ? `<small>${m.sotto}</small>` : ""}</a>`; }).join("")}
+      <div class="azioni" style="grid-template-columns:1fr"><button id="news-ok">Annulla</button></div>`);
+    document.getElementById("news-ok").onclick = chiudiModal;
+    newsBody.querySelectorAll("a[data-app]").forEach(x => x.addEventListener("click", () => {
+      try { localStorage.setItem("lvt-app-mappe", x.dataset.app); } catch (err) {}
+      setTimeout(chiudiModal, 300);
+    }));
   });
 
   // ---------- APERTURA DA PROMEMORIA (…/?partita=8) ----------
