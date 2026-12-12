@@ -273,9 +273,14 @@
       "competizione": "PGS",
       "squadraCasa": "MOTTASTAMPI AGRATE",
       "squadraOspite": "LVT LISSONE VOLLEY TEAM",
-      "setCasa": 0,
-      "setOspite": 0,
-      "punteggiSet": [],
+      "setCasa": 1,
+      "setOspite": 3,
+      "punteggiSet": [
+        "13-25",
+        "25-21",
+        "12-25",
+        "21-25"
+      ],
       "campo": ""
     },
     {
