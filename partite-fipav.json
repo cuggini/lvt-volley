@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-11T01:45:20.544Z",
+  "aggiornato": "2026-12-13T00:42:23.609Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "partite": [
@@ -435,10 +435,10 @@
       "ora": "19.00",
       "casa": "CA GROUP NET VOLLEY",
       "ospite": "VOLLEY CUSANO",
-      "setCasa": null,
-      "setOspite": null,
+      "setCasa": 3,
+      "setOspite": 0,
       "parziali": [],
-      "provvisorio": false,
+      "provvisorio": true,
       "campo": "PALACOOPER, CINISELLO BALSAMO - VIA DIAZ 39/41"
     },
     {
