@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-13T00:42:23.609Z",
+  "aggiornato": "2026-12-13T13:58:24.076Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "partite": [
@@ -411,10 +411,14 @@
       "ora": "11.00",
       "casa": "COOP LA VIGNETTA VOLLEY CORMANO",
       "ospite": "PRO VICTORIA PALLAVOLO FUCSIA",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
-      "provvisorio": false,
+      "setCasa": 3,
+      "setOspite": 0,
+      "parziali": [
+        "25-9",
+        "25-18",
+        "25-17"
+      ],
+      "provvisorio": true,
       "campo": "PALAZZETTO BRUSUGLIO, CORMANO - BRUSUGLIO - VIA BIZZOZZERO 14"
     },
     {

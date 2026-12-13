@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-13T00:42:23.608Z",
+  "aggiornato": "2026-12-13T13:58:24.074Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "righe": [
@@ -30,14 +30,14 @@
     {
       "squadra": "COOP LA VIGNETTA VOLLEY CORMANO",
       "societa": "ASD VOLLEY CORMANO",
-      "punti": "14",
-      "giocate": "7",
-      "vinte": "5",
+      "punti": "17",
+      "giocate": "8",
+      "vinte": "6",
       "perse": "2",
-      "setVinti": "16",
+      "setVinti": "19",
       "setPersi": "9",
-      "puntiFatti": "573",
-      "puntiSubiti": "492"
+      "puntiFatti": "648",
+      "puntiSubiti": "536"
     },
     {
       "squadra": "ASD POLISPORTIVA DI NOVA",
@@ -67,13 +67,13 @@
       "squadra": "PRO VICTORIA PALLAVOLO FUCSIA",
       "societa": "PRO VICTORIA PALLAVOLO S.R.L.",
       "punti": "4",
-      "giocate": "7",
+      "giocate": "8",
       "vinte": "1",
-      "perse": "6",
+      "perse": "7",
       "setVinti": "9",
-      "setPersi": "18",
-      "puntiFatti": "554",
-      "puntiSubiti": "624"
+      "setPersi": "21",
+      "puntiFatti": "598",
+      "puntiSubiti": "699"
     },
     {
       "squadra": "VOLLEY CUSANO",
