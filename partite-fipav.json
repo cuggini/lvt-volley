@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-13T13:58:24.076Z",
+  "aggiornato": "2026-12-14T04:47:36.909Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "partite": [
@@ -427,10 +427,15 @@
       "ora": "17.30",
       "casa": "POLISPORTIVA ARDOR BOLLATE A.S.D.",
       "ospite": "ASD POLISPORTIVA DI NOVA",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
-      "provvisorio": false,
+      "setCasa": 1,
+      "setOspite": 3,
+      "parziali": [
+        "21-25",
+        "23-25",
+        "25-13",
+        "13-25"
+      ],
+      "provvisorio": true,
       "campo": "CENTRO SPORTIVO MONS. SALA, BOLLATE - VIALE REPUBBLICA 6"
     },
     {
