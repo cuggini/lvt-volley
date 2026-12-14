@@ -1,36 +1,36 @@
 {
-  "aggiornato": "2026-12-04T07:27:59.423Z",
+  "aggiornato": "2026-12-14T21:48:07.726Z",
   "classifica": {
-    "aggiornato": "2026-12-03T16:26:44.465Z",
+    "aggiornato": "2026-12-14T19:07:15.489Z",
     "girone": "Girone 8",
     "url": "https://volley.pgsmilano.org/classifiche",
     "righe": [
       {
         "squadra": "NUOVA LAVANDERIA BAREGGIA LVT",
-        "punti": 21,
-        "giocate": 8,
-        "vinte": 7,
+        "punti": 24,
+        "giocate": 9,
+        "vinte": 8,
         "perse": 1,
-        "setVinti": 21,
-        "setPersi": 6
+        "setVinti": 24,
+        "setPersi": 7
       },
       {
         "squadra": "PLESIOS VOLLEY",
-        "punti": 18,
-        "giocate": 8,
-        "vinte": 6,
+        "punti": 21,
+        "giocate": 9,
+        "vinte": 7,
         "perse": 2,
-        "setVinti": 19,
+        "setVinti": 22,
         "setPersi": 10
       },
       {
         "squadra": "MOTTASTAMPI AGRATE",
         "punti": 15,
-        "giocate": 8,
+        "giocate": 9,
         "vinte": 5,
-        "perse": 3,
-        "setVinti": 16,
-        "setPersi": 13
+        "perse": 4,
+        "setVinti": 17,
+        "setPersi": 16
       },
       {
         "squadra": "NET VOLLEY CINISELLO BLU",
@@ -53,11 +53,11 @@
       {
         "squadra": "PAL. CONCOREZZO SSD",
         "punti": 0,
-        "giocate": 8,
+        "giocate": 9,
         "vinte": 0,
-        "perse": 8,
+        "perse": 9,
         "setVinti": 4,
-        "setPersi": 24
+        "setPersi": 27
       }
     ]
   },
@@ -443,9 +443,14 @@
       "ora": "19.00",
       "casa": "MOTTASTAMPI AGRATE",
       "ospite": "NUOVA LAVANDERIA BAREGGIA LVT",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
+      "setCasa": 1,
+      "setOspite": 3,
+      "parziali": [
+        "13-25",
+        "25-21",
+        "12-25",
+        "21-25"
+      ],
       "campo": "PALESTRA SCUOLA ELEMENTARE, VIA BATTISTI, AGRATE BRIANZA"
     },
     {
@@ -454,9 +459,13 @@
       "ora": "10.00",
       "casa": "PAL. CONCOREZZO SSD",
       "ospite": "PLESIOS VOLLEY",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
+      "setCasa": 0,
+      "setOspite": 3,
+      "parziali": [
+        "24-26",
+        "11-25",
+        "14-25"
+      ],
       "campo": "SCUOLA ELEMENTERE, VIA OZANAM 10, CONCOREZZO"
     },
     {
