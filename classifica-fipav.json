@@ -1,8 +1,20 @@
 {
-  "aggiornato": "2026-12-14T04:47:36.909Z",
+  "aggiornato": "2026-12-19T23:38:24.052Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "righe": [
+    {
+      "squadra": "NUOVA LAVANDERIA BAREGGIA SERVICE",
+      "societa": "LISSONE VOLLEY TEAM",
+      "punti": "21",
+      "giocate": "8",
+      "vinte": "7",
+      "perse": "1",
+      "setVinti": "23",
+      "setPersi": "8",
+      "puntiFatti": "722",
+      "puntiSubiti": "643"
+    },
     {
       "squadra": "CA GROUP NET VOLLEY",
       "societa": "NET VOLLEY CINISELLO A.S.D.",
@@ -14,18 +26,6 @@
       "setPersi": "9",
       "puntiFatti": "678",
       "puntiSubiti": "571"
-    },
-    {
-      "squadra": "NUOVA LAVANDERIA BAREGGIA SERVICE",
-      "societa": "LISSONE VOLLEY TEAM",
-      "punti": "18",
-      "giocate": "7",
-      "vinte": "6",
-      "perse": "1",
-      "setVinti": "20",
-      "setPersi": "8",
-      "puntiFatti": "647",
-      "puntiSubiti": "598"
     },
     {
       "squadra": "COOP LA VIGNETTA VOLLEY CORMANO",
@@ -67,13 +67,13 @@
       "squadra": "PRO VICTORIA PALLAVOLO FUCSIA",
       "societa": "PRO VICTORIA PALLAVOLO S.R.L.",
       "punti": "4",
-      "giocate": "8",
+      "giocate": "9",
       "vinte": "1",
-      "perse": "7",
+      "perse": "8",
       "setVinti": "9",
-      "setPersi": "21",
-      "puntiFatti": "598",
-      "puntiSubiti": "699"
+      "setPersi": "24",
+      "puntiFatti": "643",
+      "puntiSubiti": "774"
     },
     {
       "squadra": "VOLLEY CUSANO",

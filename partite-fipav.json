@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-14T04:47:36.909Z",
+  "aggiornato": "2026-12-19T23:38:24.054Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "partite": [
@@ -480,10 +480,14 @@
       "ora": "18.00",
       "casa": "NUOVA LAVANDERIA BAREGGIA SERVICE",
       "ospite": "PRO VICTORIA PALLAVOLO FUCSIA",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
-      "provvisorio": false,
+      "setCasa": 3,
+      "setOspite": 0,
+      "parziali": [
+        "25-15",
+        "25-19",
+        "25-11"
+      ],
+      "provvisorio": true,
       "campo": "SCUOLA MEDIA, LISSONE - BAREGGIA - Via G. B. Vico 4"
     },
     {
