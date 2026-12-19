@@ -1,7 +1,7 @@
 {
-  "aggiornato": "2026-12-14T21:48:07.726Z",
+  "aggiornato": "2026-12-19T20:39:49.433Z",
   "classifica": {
-    "aggiornato": "2026-12-14T19:07:15.489Z",
+    "aggiornato": "2026-12-19T18:55:43.955Z",
     "girone": "Girone 8",
     "url": "https://volley.pgsmilano.org/classifiche",
     "righe": [
@@ -16,21 +16,21 @@
       },
       {
         "squadra": "PLESIOS VOLLEY",
-        "punti": 21,
-        "giocate": 9,
-        "vinte": 7,
+        "punti": 24,
+        "giocate": 10,
+        "vinte": 8,
         "perse": 2,
-        "setVinti": 22,
-        "setPersi": 10
+        "setVinti": 25,
+        "setPersi": 11
       },
       {
         "squadra": "MOTTASTAMPI AGRATE",
         "punti": 15,
-        "giocate": 9,
+        "giocate": 10,
         "vinte": 5,
-        "perse": 4,
-        "setVinti": 17,
-        "setPersi": 16
+        "perse": 5,
+        "setVinti": 18,
+        "setPersi": 19
       },
       {
         "squadra": "NET VOLLEY CINISELLO BLU",
@@ -474,9 +474,14 @@
       "ora": "20.30",
       "casa": "PLESIOS VOLLEY",
       "ospite": "MOTTASTAMPI AGRATE",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
+      "setCasa": 3,
+      "setOspite": 1,
+      "parziali": [
+        "17-25",
+        "25-23",
+        "25-11",
+        "25-17"
+      ],
       "campo": "PALAZZETTO VIMODRONE, VIA PIAVE 62, VIMODRONE"
     },
     {
