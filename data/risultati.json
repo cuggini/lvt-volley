@@ -291,9 +291,13 @@
       "competizione": "FIPAV",
       "squadraCasa": "LVT LISSONE VOLLEY TEAM",
       "squadraOspite": "PRO VICTORIA PALLAVOLO FUCSIA",
-      "setCasa": 0,
+      "setCasa": 3,
       "setOspite": 0,
-      "punteggiSet": [],
+      "punteggiSet": [
+        "25-15",
+        "25-19",
+        "25-11"
+      ],
       "campo": "Scuola Media, Via G. B. Vico 4, 20851 Lissone"
     },
     {
