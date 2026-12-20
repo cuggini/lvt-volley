@@ -1,17 +1,17 @@
 {
-  "aggiornato": "2026-12-19T20:39:49.433Z",
+  "aggiornato": "2026-12-20T22:04:25.770Z",
   "classifica": {
-    "aggiornato": "2026-12-19T18:55:43.955Z",
+    "aggiornato": "2026-12-20T23:00:25.551Z",
     "girone": "Girone 8",
     "url": "https://volley.pgsmilano.org/classifiche",
     "righe": [
       {
         "squadra": "NUOVA LAVANDERIA BAREGGIA LVT",
-        "punti": 24,
-        "giocate": 9,
-        "vinte": 8,
+        "punti": 27,
+        "giocate": 10,
+        "vinte": 9,
         "perse": 1,
-        "setVinti": 24,
+        "setVinti": 27,
         "setPersi": 7
       },
       {
@@ -44,11 +44,11 @@
       {
         "squadra": "PGS DOMANI",
         "punti": 6,
-        "giocate": 8,
+        "giocate": 9,
         "vinte": 2,
-        "perse": 6,
+        "perse": 7,
         "setVinti": 8,
-        "setPersi": 20
+        "setPersi": 23
       },
       {
         "squadra": "PAL. CONCOREZZO SSD",
@@ -490,9 +490,13 @@
       "ora": "18.00",
       "casa": "NUOVA LAVANDERIA BAREGGIA LVT",
       "ospite": "PGS DOMANI",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
+      "setCasa": 3,
+      "setOspite": 0,
+      "parziali": [
+        "25-15",
+        "27-25",
+        "25-13"
+      ],
       "campo": "SCUOLA MEDIA VICO, VIA G.B. VICO, BAREGGIA DI LISSONE"
     },
     {

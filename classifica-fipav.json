@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-20T14:56:40.417Z",
+  "aggiornato": "2026-12-20T22:04:42.097Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "righe": [
@@ -54,14 +54,14 @@
     {
       "squadra": "POLISPORTIVA ARDOR BOLLATE A.S.D.",
       "societa": "POLISPORTIVA ARDOR BOLLATE A.S.D.",
-      "punti": "6",
-      "giocate": "8",
-      "vinte": "2",
+      "punti": "9",
+      "giocate": "9",
+      "vinte": "3",
       "perse": "6",
-      "setVinti": "11",
+      "setVinti": "14",
       "setPersi": "19",
-      "puntiFatti": "629",
-      "puntiSubiti": "686"
+      "puntiFatti": "704",
+      "puntiSubiti": "739"
     },
     {
       "squadra": "PRO VICTORIA PALLAVOLO FUCSIA",
@@ -79,13 +79,13 @@
       "squadra": "VOLLEY CUSANO",
       "societa": "VOLLEY ANGELS CUSANO ASD",
       "punti": "3",
-      "giocate": "7",
+      "giocate": "8",
       "vinte": "1",
-      "perse": "6",
+      "perse": "7",
       "setVinti": "4",
-      "setPersi": "19",
-      "puntiFatti": "396",
-      "puntiSubiti": "486"
+      "setPersi": "22",
+      "puntiFatti": "449",
+      "puntiSubiti": "561"
     }
   ]
 }

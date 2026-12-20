@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-20T14:56:40.418Z",
+  "aggiornato": "2026-12-20T22:04:42.099Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "partite": [
@@ -456,10 +456,14 @@
       "ora": "15.30",
       "casa": "VOLLEY CUSANO",
       "ospite": "POLISPORTIVA ARDOR BOLLATE A.S.D.",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
-      "provvisorio": false,
+      "setCasa": 0,
+      "setOspite": 3,
+      "parziali": [
+        "21-25",
+        "16-25",
+        "16-25"
+      ],
+      "provvisorio": true,
       "campo": "CENTRO POLISPORTIVO COMUNALE, CUSANO MILANINO - VIALE ROMA 2"
     },
     {
