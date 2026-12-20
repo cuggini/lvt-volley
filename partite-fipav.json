@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-19T23:38:24.054Z",
+  "aggiornato": "2026-12-20T14:56:40.418Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "partite": [
@@ -468,10 +468,14 @@
       "ora": "18.30",
       "casa": "ASD POLISPORTIVA DI NOVA",
       "ospite": "COOP LA VIGNETTA VOLLEY CORMANO",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
-      "provvisorio": false,
+      "setCasa": 0,
+      "setOspite": 3,
+      "parziali": [
+        "23-25",
+        "16-25",
+        "21-25"
+      ],
+      "provvisorio": true,
       "campo": "PALESTRA SCUOLA ELEMENTARE, NOVA MILANESE - VIA VENEZIA"
     },
     {
