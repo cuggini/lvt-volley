@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-20T22:04:42.097Z",
+  "aggiornato": "2026-12-21T23:42:55.434Z",
   "girone": "Girone J",
   "url": "https://www.sol.milano.federvolley.it/calendarioris/1001242/2026",
   "righe": [
@@ -24,8 +24,8 @@
       "perse": "1",
       "setVinti": "23",
       "setPersi": "9",
-      "puntiFatti": "678",
-      "puntiSubiti": "571"
+      "puntiFatti": "753",
+      "puntiSubiti": "620"
     },
     {
       "squadra": "COOP LA VIGNETTA VOLLEY CORMANO",
@@ -84,8 +84,8 @@
       "perse": "7",
       "setVinti": "4",
       "setPersi": "22",
-      "puntiFatti": "449",
-      "puntiSubiti": "561"
+      "puntiFatti": "498",
+      "puntiSubiti": "636"
     }
   ]
 }
