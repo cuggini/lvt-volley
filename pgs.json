@@ -1,7 +1,7 @@
 {
-  "aggiornato": "2026-12-20T22:04:25.770Z",
+  "aggiornato": "2026-12-21T17:02:03.862Z",
   "classifica": {
-    "aggiornato": "2026-12-20T23:00:25.551Z",
+    "aggiornato": "2026-12-21T12:24:32.723Z",
     "girone": "Girone 8",
     "url": "https://volley.pgsmilano.org/classifiche",
     "righe": [
@@ -24,6 +24,15 @@
         "setPersi": 11
       },
       {
+        "squadra": "NET VOLLEY CINISELLO BLU",
+        "punti": 17,
+        "giocate": 9,
+        "vinte": 5,
+        "perse": 4,
+        "setVinti": 21,
+        "setPersi": 13
+      },
+      {
         "squadra": "MOTTASTAMPI AGRATE",
         "punti": 15,
         "giocate": 10,
@@ -31,15 +40,6 @@
         "perse": 5,
         "setVinti": 18,
         "setPersi": 19
-      },
-      {
-        "squadra": "NET VOLLEY CINISELLO BLU",
-        "punti": 14,
-        "giocate": 8,
-        "vinte": 4,
-        "perse": 4,
-        "setVinti": 18,
-        "setPersi": 13
       },
       {
         "squadra": "PGS DOMANI",
@@ -53,11 +53,11 @@
       {
         "squadra": "PAL. CONCOREZZO SSD",
         "punti": 0,
-        "giocate": 9,
+        "giocate": 10,
         "vinte": 0,
-        "perse": 9,
+        "perse": 10,
         "setVinti": 4,
-        "setPersi": 27
+        "setPersi": 30
       }
     ]
   },
@@ -505,9 +505,13 @@
       "ora": "18.00",
       "casa": "NET VOLLEY CINISELLO BLU",
       "ospite": "PAL. CONCOREZZO SSD",
-      "setCasa": null,
-      "setOspite": null,
-      "parziali": [],
+      "setCasa": 3,
+      "setOspite": 0,
+      "parziali": [
+        "25-18",
+        "25-4",
+        "25-21"
+      ],
       "campo": "PALACOOPER, VIA DIAZ 39, CINISELLO BALSAMO"
     },
     {
